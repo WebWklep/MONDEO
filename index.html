@@ -87,7 +87,7 @@ body{background:#fff;color:var(--ink);font:14px/1.4 Inter,-apple-system,BlinkMac
 <header class="top"><div class="brand"><div class="mark">M</div><div><div class="eyebrow">PROJECT GARAGE / 001</div><h1>MONDEO CLIPPER</h1></div></div><div class="status"><i class="dot"></i>PROJECT ACTIVE</div></header>
 <section id="garage" class="view active">
 <div class="hero"><div class="panel intro"><div><div class="kicker">FORD · MK2 · 2.0</div><h2>BUILD<br>THE WAGON.</h2><div class="sub">A SMALL PROJECT. A LONG STORY.</div></div><div><div class="total-label">TOTAL PROJECT COST</div><div class="total" id="grandTotal">0 BYN</div></div></div>
-<div class="panel car-panel"><div class="kicker">YOUR MACHINE / 1996—2000</div><div class="car-silhouette"><svg viewBox="0 0 520 150" role="img" aria-label="Силуэт универсала Ford Mondeo"><defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b9c1c9"/><stop offset="1" stop-color="#737d87"/></linearGradient></defs><path d="M32 102 L44 80 Q57 68 104 61 L159 29 Q175 19 205 18 L379 18 Q408 20 430 47 L472 70 Q490 77 493 98 L488 112 L28 112Z" fill="url(#paint)" stroke="#77818b" stroke-width="2"/><path d="M166 31 Q180 24 204 24 L270 24 L270 61 L119 61Z" fill="#77838d" stroke="#f7f9fb" stroke-width="3"/><path d="M279 24 L376 24 Q399 27 417 54 L430 62 L279 62Z" fill="#7c8791" stroke="#f7f9fb" stroke-width="3"/><path d="M38 83 L100 69 L116 69 L105 97 L35 98Z" fill="#e5e9ec"/><path d="M437 69 L476 84 L482 97 L445 97Z" fill="#d9dfe4"/><path d="M110 99 L442 99" stroke="#67727d" stroke-width="2"/><circle cx="126" cy="108" r="29" fill="#343a40"/><circle cx="126" cy="108" r="17" fill="#aeb6bd" stroke="#e9edf0" stroke-width="3"/><circle cx="421" cy="108" r="29" fill="#343a40"/><circle cx="421" cy="108" r="17" fill="#aeb6bd" stroke="#e9edf0" stroke-width="3"/><path d="M126 108h0 M421 108h0" stroke="#fff" stroke-width="4"/><path d="M16 99 L34 97 M490 96 L503 96" stroke="#e9edf0" stroke-width="5" stroke-linecap="round"/></svg></div><div class="car-note"><span>2.0 PETROL</span><span>CLIPPER / ESTATE</span><span>MK II</span></div></div></div>
+<div class="panel car-panel"><div class="kicker">YOUR MACHINE / 1996—2000</div><div class="car-silhouette" id="car3d" aria-label="Интерактивная 3D-модель Mondeo"><div class="model-loading">LOADING 3D MODEL…</div></div><div class="car-note"><span>2.0 PETROL</span><span>CLIPPER / ESTATE</span><span>MK II</span></div></div></div>
 <div class="stats"><div class="panel stat"><strong id="categoryCount">0</strong><span>CATEGORIES</span></div><div class="panel stat"><strong id="expenseCount">0</strong><span>EXPENSES</span></div><div class="panel stat"><strong id="purchaseCost">—</strong><span>BUY PRICE</span></div></div>
 <div class="section-head"><h3>EXPENSE CATEGORIES</h3><button class="btn" onclick="openCategory()">＋ CATEGORY</button></div><div class="categories" id="categoryGrid"></div>
 <div class="bottom-grid"><div class="panel list-panel"><h3>RECENT EXPENSES</h3><div id="recentList"></div></div><div class="panel list-panel"><h3>PROJECT NOTES</h3><div class="empty">Keep track of every part, repair and idea. Your build history starts here.</div><button class="btn ghost" onclick="showView('settings')">PROJECT SETTINGS ↗</button></div></div></section>
@@ -123,4 +123,32 @@ function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"app
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.categories)||!x.currency)throw 0;data=x;save();render();alert("Backup imported.")}catch(_){alert("Invalid backup file.")}};r.readAsText(f)}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
 render();
+</script><style>.car-silhouette{position:relative;overflow:hidden;touch-action:pan-y}#car3d{width:100%;height:100%;min-height:120px;cursor:grab}#car3d canvas{display:block;width:100%;height:100%;outline:none}.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8a9097;font-size:9px;letter-spacing:.16em}@media(max-width:700px){#car3d{min-height:85px}}</style>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+const host=document.getElementById('car3d');
+if(host){
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.01,1000);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x747b83,2));
+const key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(4,7,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xdce8f5,1.25);fill.position.set(-5,3,-4);scene.add(fill);
+const root=new THREE.Group();scene.add(root);
+let drag=false,lastX=0,lastY=0,rotY=-.48,rotX=0,zoom=1;
+new GLTFLoader().load('https://raw.githubusercontent.com/WebWklep/MONDEO/main/assets/3d-model/mondeo-clipper.glb',g=>{
+const model=g.scene,box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+model.position.sub(center);model.scale.setScalar(3.6/Math.max(size.x,size.y,size.z));root.add(model);
+const s=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+camera.position.set(s.x*1.35,s.y*.65,s.z*1.65);camera.lookAt(0,0,0);host.querySelector('.model-loading')?.remove();
+},undefined,err=>{const label=document.createElement('div');label.className='model-loading';label.textContent='MODEL COULD NOT BE LOADED';host.appendChild(label);console.error(err)});
+function resize(){const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);resize();
+host.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
+host.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.009;rotX=Math.max(-.45,Math.min(.45,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY});
+host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
+host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.7,Math.min(1.6,zoom+e.deltaY*.001));},{passive:false});
+function animate(){requestAnimationFrame(animate);root.rotation.set(rotX,rotY,0);camera.zoom=zoom;camera.updateProjectionMatrix();renderer.render(scene,camera)}animate();
+}
 </script></body></html>
