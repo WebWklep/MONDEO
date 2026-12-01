@@ -1,328 +1,179 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8ebef"><title>MONDEO — Project Garage</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>MONDEO / GARAGE LOG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#20252b;--muted:#78818b;--line:rgba(255,255,255,.72);--glass:rgba(255,255,255,.54);--shadow:0 18px 55px rgba(42,52,65,.12)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#fff 0,transparent 42%),radial-gradient(ellipse at 90% 15%,#d5dce5 0,transparent 38%),linear-gradient(145deg,#e8ebef,#dce1e7 58%,#eef0f2);background-attachment:fixed}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:26px 26px 110px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#fff,#cbd2da);box-shadow:inset 1px 1px 2px #fff,5px 7px 18px #aeb6c2;display:grid;place-items:center;font-weight:900;letter-spacing:-2px}.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--muted);font-weight:700}.brand h1{font-size:15px;letter-spacing:.12em;margin:2px 0 0}.status{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px);padding:9px 13px;border-radius:999px;font-size:11px;color:#52615a}.dot{display:inline-block;width:7px;height:7px;background:#5d9b78;border-radius:50%;margin-right:7px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);border-radius:25px}.intro{padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.kicker{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:700}.intro h2{font-size:clamp(35px,6vw,66px);line-height:.94;letter-spacing:-.065em;margin:15px 0 8px}.sub{color:var(--muted);font-size:12px;letter-spacing:.08em}.total-label{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700}.total{font-size:clamp(32px,5vw,48px);letter-spacing:-.055em;font-weight:650;margin-top:4px}.car-panel{min-height:260px;position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(201,209,218,.42))}.car-panel:after{content:"";position:absolute;width:300px;height:150px;border:1px solid rgba(255,255,255,.5);border-radius:50%;right:-65px;top:50px;transform:rotate(-18deg);box-shadow:0 0 0 22px rgba(255,255,255,.08),0 0 0 45px rgba(255,255,255,.06)}.car-silhouette{position:relative;z-index:1;width:100%;height:125px;display:grid;place-items:center}.car-silhouette svg{width:100%;max-width:460px;filter:drop-shadow(0 16px 12px rgba(37,46,56,.22))}.car-note{position:relative;z-index:1;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.12em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.stat{padding:17px 19px}.stat strong{font-size:24px;letter-spacing:-.04em;display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:.12em}.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 2px 13px;gap:10px}.section-head h3{font-size:12px;letter-spacing:.17em;margin:0}.btn{border:1px solid rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(226,231,237,.72));box-shadow:0 5px 15px rgba(54,64,76,.09),inset 0 1px #fff;border-radius:13px;padding:10px 14px;color:var(--ink);font-weight:650;font-size:12px}.btn.primary{background:#252b32;color:white;border-color:#252b32}.btn.ghost{background:rgba(255,255,255,.32);box-shadow:none}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{padding:17px;min-height:118px;text-align:left;color:var(--ink);width:100%;border:1px solid var(--line);background:var(--glass);border-radius:19px;box-shadow:var(--shadow),inset 0 1px #fff;backdrop-filter:blur(18px)}.category-top{display:flex;justify-content:space-between;align-items:center}.cat-icon{width:29px;height:29px;border-radius:10px;background:rgba(255,255,255,.68);display:grid;place-items:center;font-size:13px}.category strong{font-size:12px;letter-spacing:.06em}.category .amount{font-size:20px;font-weight:650;letter-spacing:-.04em;margin-top:17px}.category small{color:var(--muted);font-size:10px}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.list-panel{padding:20px}.list-panel h3{font-size:11px;letter-spacing:.16em;margin:0 0 14px}.expense-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid rgba(100,110,120,.12);gap:12px}.expense-row strong{font-size:12px}.expense-row small{display:block;color:var(--muted);font-size:10px}.expense-row b{font-size:12px;white-space:nowrap}.empty{font-size:12px;color:var(--muted);padding:14px 0}.nav{position:fixed;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.8);border-radius:19px;background:rgba(245,247,249,.76);backdrop-filter:blur(28px);box-shadow:0 12px 35px rgba(37,46,57,.18)}.nav button{border:0;background:transparent;padding:10px 14px;border-radius:13px;color:#69737d;font-size:11px}.nav button.active{background:#252b32;color:white}.view{display:none}.view.active{display:block}.category-detail{padding:22px}.back{margin-bottom:16px}.detail-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(100,110,120,.14)}.detail-row button{margin-left:6px}.modal-wrap{position:fixed;inset:0;z-index:10;background:rgba(25,31,38,.26);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:15px}.modal-wrap.open{display:flex}.modal{width:min(100%,470px);background:rgba(246,248,250,.94);border:1px solid white;border-radius:25px;padding:22px;box-shadow:0 25px 80px #18202b40}.modal h3{margin:0 0 18px;font-size:17px}.field{display:block;margin:12px 0}.field span{display:block;font-size:10px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d8dde3;background:rgba(255,255,255,.72);border-radius:12px;padding:12px;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;background:#252b32;color:white;padding:10px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}.settings{padding:22px}.settings p{font-size:12px;color:var(--muted)}.settings input{max-width:160px}
-@media(max-width:700px){.shell{padding:17px 14px 105px}.top{margin-bottom:17px}.hero{grid-template-columns:1fr}.intro{min-height:225px;padding:23px}.car-panel{min-height:205px}.car-silhouette{height:100px}.stats{gap:8px;margin-top:9px}.stat{padding:13px}.stat strong{font-size:20px}.stat span{font-size:8px}.categories{grid-template-columns:repeat(2,1fr);gap:9px}.category{padding:14px;min-height:110px}.category .amount{font-size:18px}.bottom-grid{grid-template-columns:1fr}.section-head{margin-top:24px}.nav{width:calc(100% - 24px);justify-content:space-around;bottom:max(10px,env(safe-area-inset-bottom))}.nav button{padding:10px 9px;font-size:10px}.status{font-size:9px;padding:8px}.brand h1{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.panel,.category,.btn{transition:transform .2s ease,box-shadow .2s ease}.category:active,.btn:active{transform:scale(.98)}}
-
-/* MONDEO / compact white revision */
-:root{color-scheme:light;--ink:#202329;--muted:#858b92;--line:#e8eaed;--glass:#fff;--shadow:none}
+:root{--ink:#17191c;--muted:#8b9096;--line:#e8e9eb;--mono:"IBM Plex Mono",Courier,monospace;--sans:Inter,Arial,sans-serif}
 *{box-sizing:border-box}
-body{background:#fff;color:var(--ink);font:14px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.shell{max-width:1120px;padding:24px 28px 90px}
-.top{margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid var(--line)}
-.mark{width:30px;height:30px;border-radius:7px;background:#f1f2f3;box-shadow:none}
-.brand h1{font-size:13px;letter-spacing:.1em}
-.status{background:#fff;border:1px solid var(--line);backdrop-filter:none;padding:6px 10px}
-.hero{grid-template-columns:1fr 1.15fr;gap:12px}
-.panel,.category{background:#fff;border:1px solid var(--line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:8px}
-.intro{min-height:180px;padding:20px}
-.intro h2{font-size:clamp(27px,4vw,42px);margin:9px 0 6px;line-height:.98}
-.sub{font-size:10px}
-.total{font-size:34px;margin-top:0}
-.car-panel{min-height:180px;padding:16px;background:#fafafa}
-.car-panel:after{display:none}
-.car-silhouette{height:92px}
-.car-silhouette svg{max-width:390px}
-.stats{grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.stat{padding:12px 16px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat strong{font-size:19px}
-.stat span{font-size:9px}
-.section-head{margin:23px 0 10px}
-.section-head h3{font-size:10px}
-.btn{border:1px solid #dfe2e5;background:#fff;box-shadow:none;border-radius:6px;padding:8px 11px;font-size:11px}
-.btn.primary{background:#24282d;color:#fff;border-color:#24282d}
-.btn.ghost{background:#fff}
-.categories{grid-template-columns:repeat(4,1fr);gap:8px}
-.category{min-height:90px;padding:12px;text-align:left}
-.category-top{margin-bottom:9px}
-.cat-icon{width:23px;height:23px;border-radius:5px;background:#f3f4f5}
-.category strong{font-size:10px}
-.category .amount{font-size:17px;margin-top:6px}
-.category small{font-size:9px}
-.bottom-grid{gap:10px;margin-top:12px}
-.list-panel{padding:16px}
-.list-panel h3{font-size:10px}
-.expense-row{padding:9px 0}
-.expense-row strong,.expense-row b{font-size:11px}
-.expense-row small{font-size:9px}
-.nav{bottom:12px;border:1px solid #e4e6e8;border-radius:9px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 5px 20px #0000000a;padding:4px}
-.nav button{border-radius:6px;padding:8px 14px;font-size:10px}
-.nav button.active{background:#25292e}
-.category-detail,.settings{padding:20px;border-radius:8px}
-.modal-wrap{align-items:center}
-.modal{border:1px solid #e5e7e9;border-radius:10px;background:#fff;box-shadow:0 15px 50px #0002}
-.field input,.field select,.field textarea{border-radius:6px;background:#fff}
-@media(max-width:700px){
- .shell{padding:14px 14px 85px}
- .top{margin-bottom:14px}
- .hero{grid-template-columns:1fr;gap:8px}
- .intro{min-height:145px;padding:16px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
- .intro h2{font-size:29px}
- .intro>div:last-child{text-align:right}
- .total{font-size:25px;white-space:nowrap}
- .car-panel{min-height:130px;padding:12px}
- .car-silhouette{height:65px}
- .stats{margin-top:8px}
- .stat{padding:10px 9px}
- .stat strong{font-size:16px}
- .stat span{font-size:8px;letter-spacing:.07em}
- .categories{grid-template-columns:repeat(2,1fr);gap:7px}
- .category{min-height:82px;padding:10px}
- .category .amount{font-size:16px}
- .bottom-grid{grid-template-columns:1fr}
- .section-head{margin-top:19px}
- .nav{width:calc(100% - 24px);justify-content:space-around;bottom:max(9px,env(safe-area-inset-bottom))}
- .nav button{padding:9px 12px}
-}
-
-/* CLEAN ИЗМЕНИТЬORIAL FINISH */
-body{background:#fff}
-.car-panel{order:-1}
-.hero{display:flex;flex-direction:column;gap:9px}
-.car-panel{min-height:260px;padding:12px 15px 10px;border:0;border-bottom:1px solid #e7e9ec;background:#fff}
-.car-silhouette{height:195px}
-#car3d{min-height:195px}
-.intro{min-height:130px}
-.car-note{color:#92979d}
-
-:root{--ink:#202329;--muted:#858b92;--line:#e7e9ec}
-.shell{max-width:1160px}
-.brand h1{font-size:12px;letter-spacing:.16em;font-weight:650}
-.eyebrow,.kicker,.total-label,.section-head h3,.stat span,.category small,.car-note{letter-spacing:.14em}
-.car-panel{background:#fff;border:1px solid #e4e7ea;border-radius:3px;min-height:235px}
-.car-silhouette{height:155px}
-#car3d{min-height:155px}
-.car-note{font-size:9px}
-.intro,.panel,.category{border-radius:3px}
-.intro{border-color:#e7e9ec}
-.stats{border-radius:3px}
-.category{border-radius:3px}
-.btn,.nav,.nav button,.modal,.field input,.field select,.field textarea{border-radius:3px}
-.nav{box-shadow:none}
-@media(max-width:700px){
-.shell{padding:10px 13px 90px}
-.top{margin-bottom:6px;padding-bottom:9px}
-.hero{display:flex;flex-direction:column;gap:7px}
-.car-panel{min-height:245px;padding:7px 4px 9px}
-.car-silhouette{height:205px}
-#car3d{min-height:205px}
-.intro{min-height:125px;padding:14px}
-.intro h2{font-size:27px}
-.total{font-size:24px}
-.stats{margin-top:7px}
-.categories{grid-template-columns:repeat(2,minmax(0,1fr))}
-.nav{width:calc(100% - 20px);bottom:max(8px,env(safe-area-inset-bottom));border:1px solid #e4e6e8;background:rgba(255,255,255,.97);padding:4px}
-.nav button{flex:1;padding:11px 5px;font-size:11px}
-}
-</style></head>
-<body><div class="toast" id="toast"></div><main class="shell">
-<header class="top"><div class="brand"><div class="mark">M</div><div><div class="eyebrow">ГАРАЖ ПРОЕКТА / 001</div><h1>MONDEO CLIPPER</h1></div></div><div class="status"><i class="dot"></i>ПРОЕКТ АКТИВЕН</div></header>
-<section id="garage" class="view active">
-<div class="hero"><div class="panel car-panel"><div class="kicker">ВАШ FORD / 1996—2000</div><div class="car-silhouette" id="car3d" aria-label="Интерактивная 3D-модель Mondeo"><div class="model-loading">ЗАГРУЗКА 3D-МОДЕЛИ…</div></div><div class="car-note"><span>2.0 БЕНЗИН</span><span>CLIPPER / УНИВЕРСАЛ</span><span>MK II</span></div></div><div class="panel intro"><div><div class="kicker">FORD · MK2 · 2.0</div><h2>СОБИРАЕМ<br>УНИВЕРСАЛ.</h2><div class="sub">НЕБОЛЬШОЙ ПРОЕКТ. ДОЛГАЯ ИСТОРИЯ.</div></div><div><div class="total-label">ВСЕГО В ПРОЕКТЕ</div><div class="total" id="grandTotal">0 BYN</div></div></div>
+html{background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+.page{width:min(100%,900px);margin:0 auto;padding:0 22px 70px}
+header{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;font-weight:800;letter-spacing:.16em}
+.header-meta,.micro,.label,.category-meta,.date,.mono{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
+.viewer{height:clamp(250px,39vh,390px);width:100%;position:relative;overflow:hidden;border-bottom:1px solid var(--line);touch-action:pan-y}
+#car3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#car3d:active{cursor:grabbing}
+#car3d canvas{display:block;width:100%;height:100%}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:10px var(--mono);letter-spacing:.12em;color:#a0a4a9}
+.model-caption{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;pointer-events:none}
+.total-row{display:flex;align-items:flex-end;justify-content:space-between;padding:19px 0 17px;border-bottom:1px solid var(--line)}
+.total-label{font:600 11px var(--mono);letter-spacing:.12em}
+.total-value{font-size:clamp(29px,7vw,42px);line-height:.9;font-weight:800;letter-spacing:-.07em}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:19px 0 8px}
+.section-title{font-size:11px;font-weight:800;letter-spacing:.12em}
+.add{border:0;background:none;padding:5px 0;color:var(--ink);font:500 10px var(--mono);letter-spacing:.06em}
+.add span{font-size:15px;vertical-align:-1px;margin-right:4px}
+.category-list{border-top:1px solid var(--line)}
+.category{border-bottom:1px solid var(--line)}
+.category-line{min-height:42px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 24px;align-items:center;gap:8px}
+.index{font:9px var(--mono);color:#a5a9ae}
+.cat-name{font-size:11px;font-weight:750;letter-spacing:.055em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-sum{font:10px var(--mono);color:#555b62;white-space:nowrap}
+.cat-toggle{border:0;background:none;color:#9a9ea3;font-size:14px;padding:6px}
+.category-tools{display:flex;gap:12px;padding:0 0 8px 28px}
+.text-action{border:0;background:none;padding:0;color:#92979c;font:9px var(--mono);letter-spacing:.06em}
+.expenses{padding:0 0 9px 28px}
+.expense{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:8px;min-height:31px;border-top:1px solid #f1f2f3}
+.expense-name{font-size:10px;color:#50555b}
+.expense-date{font:9px var(--mono);color:#a0a4a9;margin-left:7px}
+.expense-amount{font:10px var(--mono);white-space:nowrap}
+.expense-edit{border:0;background:none;color:#a0a4a9;font-size:12px}
+.empty{padding:13px 0;color:#a0a4a9;font:9px var(--mono);letter-spacing:.04em}
+.modal-backdrop{position:fixed;inset:0;background:#0003;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:10}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,420px);background:#fff;padding:20px;border:1px solid var(--line)}
+.modal h2{font-size:12px;font-weight:800;letter-spacing:.1em;margin:0 0 18px}
+.field{display:block;margin:12px 0}
+.field span{display:block;margin-bottom:6px;font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.field input{width:100%;border:0;border-bottom:1px solid #dfe1e3;padding:9px 0;border-radius:0;outline:none;font-size:13px;background:#fff;color:var(--ink)}
+.actions{display:flex;justify-content:flex-end;gap:18px;margin-top:22px}
+.actions button{border:0;background:none;font:10px var(--mono);letter-spacing:.07em;padding:7px 0}
+.actions .save{font-weight:600;color:var(--ink)}
+footer{padding-top:19px;color:#b1b4b8;font:8px var(--mono);letter-spacing:.12em}
+@media(min-width:700px){.page{padding-left:34px;padding-right:34px}.viewer{height:390px}.category-line{min-height:45px}.cat-name{font-size:12px}}
+@media(max-width:430px){.page{padding-left:17px;padding-right:17px}.viewer{height:34vh;min-height:230px}.total-row{padding-top:17px}.category-line{grid-template-columns:23px minmax(0,1fr) auto 20px;gap:6px}.cat-name{font-size:10px}.expenses,.category-tools{padding-left:23px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><div class="brand">MONDEO / CLIPPER</div><div class="header-meta">PROJECT LOG&nbsp; №001</div></header>
+<section class="viewer" aria-label="3D Ford Mondeo viewer">
+<div id="car3d"><div class="loading" id="loading">ЗАГРУЗКА МОДЕЛИ</div></div>
+<div class="model-caption"><span class="micro">FORD / MK II</span><span class="micro">2.0 PETROL · WAGON</span></div>
+</section>
+<section class="total-row">
+<div><div class="label">TOTAL / ВСЕ ЗАТРАТЫ</div><div class="micro" style="margin-top:6px">PROJECT COST</div></div>
+<div class="total-value" id="total">0 BYN</div>
+</section>
+<section>
+<div class="section-head"><div class="section-title">КАТЕГОРИИ</div><button class="add" id="addCategory"><span>＋</span> ДОБАВИТЬ</button></div>
+<div class="category-list" id="categories"></div>
+</section>
+<footer>MONDEO CLIPPER · PERSONAL GARAGE RECORD</footer>
+</main>
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+<h2 id="modalTitle">НОВАЯ ЗАПИСЬ</h2>
+<div id="modalFields"></div>
+<div class="actions"><button id="cancel">ОТМЕНА</button><button class="save" id="save">СОХРАНИТЬ ↗</button></div>
 </div>
-<div class="stats"><div class="panel stat"><strong id="categoryCount">0</strong><span>КАТЕГОРИЙ</span></div><div class="panel stat"><strong id="expenseCount">0</strong><span>РАСХОДОВ</span></div><div class="panel stat"><strong id="purchaseCost">—</strong><span>ПОКУПКА</span></div></div>
-<div class="section-head"><h3>EXPENSE КАТЕГОРИЙ</h3><button class="btn" onclick="openCategory()">＋ КАТЕГОРИЯ</button></div><div class="categories" id="categoryGrid"></div>
-<div class="bottom-grid"><div class="panel list-panel"><h3>RECENT РАСХОДОВ</h3><div id="recentList"></div></div><div class="panel list-panel"><h3>ЗАМЕТКИ ПРОЕКТА</h3><div class="empty">Здесь собираются расходы, ремонты, детали и идеи по проекту.</div><button class="btn ghost" onclick="showView('settings')">НАСТРОЙКИ ПРОЕКТА ↗</button></div></div></section>
-<section id="categoryView" class="view"><div class="panel category-detail"><button class="btn ghost back" onclick="showView('garage')">← НАЗАД В ГАРАЖ</button><div class="kicker">КАТЕГОРИЯ / СПИСОК</div><h2 id="detailTitle" style="margin:7px 0;font-size:32px;letter-spacing:-.05em"></h2><div class="total" id="detailTotal">0 BYN</div><div class="section-head"><h3>ОПЕРАЦИИ</h3><button class="btn primary" onclick="openExpense()">＋ ДОБАВИТЬ РАСХОД</button></div><div id="detailExpenses"></div><div class="section-head"><button class="btn ghost" onclick="editCurrentCategory()">ИЗМЕНИТЬ КАТЕГОРИЮ</button><button class="btn ghost" onclick="deleteCurrentCategory()">УДАЛИТЬ КАТЕГОРИЮ</button></div></div></section>
-<section id="allExpenses" class="view"><div class="section-head"><h3>ALL РАСХОДОВ</h3><button class="btn" onclick="openExpense()">＋ ДОБАВИТЬ РАСХОД</button></div><div class="panel list-panel" id="allExpenseList"></div></section>
-<section id="settings" class="view"><div class="panel settings"><div class="kicker">ПАРАМЕТРЫ</div><h2>НАСТРОЙКИ</h2><label class="field"><span>ВАЛЮТА</span><select id="currency" onchange="setCurrency(this.value)"><option value="BYN">BYN — Belarusian ruble</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="RUB">RUB — Russian ruble</option></select></label><p>Данные автоматически сохраняются в этом браузере на этом устройстве. Экспортируйте резервную копию перед сменой устройства или очисткой данных браузера.</p><button class="btn" onclick="exportData()">ЭКСПОРТ РЕЗЕРВНОЙ КОПИИ</button> <label class="btn" style="display:inline-block">ИМПОРТ КОПИИ<input type="file" accept="application/json" onchange="importData(event)" hidden></label><p id="saveStatus">ЛОКАЛЬНОЕ СОХРАНЕНИЕ / АКТИВНО</p></div></section>
-</main><nav class="nav"><button class="active" data-view="garage" onclick="showView('garage')">ГАРАЖ</button><button data-view="allExpenses" onclick="showView('allExpenses')">РАСХОДЫ</button><button data-view="settings" onclick="showView('settings')">НАСТРОЙКИ</button></nav>
-<div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">ДОБАВИТЬ</h3><div id="modalFields"></div><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">ОТМЕНА</button><button class="btn primary" id="modalSave">СОХРАНИТЬ</button></div></div></div>
+</div>
 <script>
-const defaults=[["ПОКУПКА","＋"],["ДВИГАТЕЛЬ","⚙"],["ПОДВЕСКА","⌁"],["КОЛЁСА И ШИНЫ","◉"],["ТОРМОЗА","▤"],["КУЗОВ","▱"],["ЭКСТЕРЬЕР","◇"],["САЛОН","▦"],["ДРУГОЕ","＋"]];
-let data=load(),currentCategory=null,modalAction=null;
-function load(){try{const x=JSON.parse(localStorage.getItem("mondeo-garage-v1"));if(x&&Array.isArray(x.categories))return x}catch(e){}return{currency:"BYN",categories:defaults.map((x,i)=>({id:"c"+i,name:x[0],icon:x[1],expenses:[]}))}}
-function save(){localStorage.setItem("mondeo-garage-v1",JSON.stringify(data));document.getElementById("saveStatus").textContent="LOCAL STORAGE / СОХРАНИТЬD"}
-function money(n){return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2,minimumFractionDigits:0}).format(n||0)+" "+data.currency}
-function total(c){return c.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
-function all(){return data.categories.flatMap(c=>c.expenses.map(e=>({...e,category:c.name,categoryId:c.id}))).sort((a,b)=>b.date.localeCompare(a.date))}
-function render(){let sum=data.categories.reduce((s,c)=>s+total(c),0),expenses=all();document.getElementById("grandTotal").textContent=money(sum);document.getElementById("categoryCount").textContent=data.categories.length;document.getElementById("expenseCount").textContent=expenses.length;let buy=data.categories.find(c=>c.name==="ПОКУПКА"||c.name==="PURCHASE");document.getElementById("purchaseCost").textContent=buy&&total(buy)?money(total(buy)):"—";document.getElementById("categoryGrid").innerHTML=data.categories.map(c=>'<button class="category" onclick="openDetail(\''+c.id+'\')"><div class="category-top"><span class="cat-icon">'+esc(c.icon)+'</span><span>↗</span></div><strong>'+esc(c.name)+'</strong><div class="amount">'+money(total(c))+'</div><small>'+c.expenses.length+' ЗАПИСЕЙ</small></button>').join("");document.getElementById("recentList").innerHTML=expenses.slice(0,4).map(rowHTML).join("")||'<div class="empty">Расходов пока нет. Добавьте первую запись.</div>';document.getElementById("allExpenseList").innerHTML=expenses.map(rowHTML).join("")||'<div class="empty">Расходов пока нет.</div>';document.getElementById("currency").value=data.currency;if(currentCategory)renderDetail()}
-function rowHTML(e){return '<div class="expense-row"><div><strong>'+esc(e.name)+'</strong><small>'+esc(e.category||"")+' · '+esc(e.date||"")+'</small></div><b>'+money(Number(e.amount))+'</b></div>'}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"})}
-function openDetail(id){currentCategory=id;renderDetail();showView("categoryView")}
-function renderDetail(){let c=data.categories.find(x=>x.id===currentCategory);if(!c)return;document.getElementById("detailTitle").textContent=c.name;document.getElementById("detailTotal").textContent=money(total(c));document.getElementById("detailExpenses").innerHTML=c.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map((e,i)=>'<div class="detail-row"><div><strong>'+esc(e.name)+'</strong><small style="display:block;color:#78818b;font-size:11px">'+esc(e.date)+' '+(e.note?'· '+esc(e.note):'')+'</small></div><div><b>'+money(Number(e.amount))+'</b><button class="btn ghost" onclick="editExpense(\''+e.id+'\')">ИЗМЕНИТЬ</button><button class="btn ghost" onclick="deleteExpense(\''+e.id+'\')">×</button></div></div>').join("")||'<div class="empty">В этой категории пока нет расходов.</div>'}
-function openModal(title,fields,action){document.getElementById("modalTitle").textContent=title;document.getElementById("modalFields").innerHTML=fields;modalAction=action;document.getElementById("modalWrap").classList.add("open");document.getElementById("modalSave").onclick=()=>{if(modalAction)modalAction()}}
-function closeModal(){document.getElementById("modalWrap").classList.remove("open")}
-function openCategory(existing){let c=existing||null;openModal(c?"ИЗМЕНИТЬ КАТЕГОРИЮ":"НОВАЯ КАТЕГОРИЯ",'<label class="field"><span>НАЗВАНИЕ</span><input id="fName" maxlength="40" value="'+esc(c?.name||"")+'" placeholder="например, ВЫХЛОП"></label><label class="field"><span>ЗНАЧОК / СИМВОЛ</span><input id="fIcon" maxlength="4" value="'+esc(c?.icon||"◇")+'"></label>',()=>{let name=document.getElementById("fName").value.trim();if(!name)return; if(c){c.name=name;c.icon=document.getElementById("fIcon").value||"◇"}else data.categories.push({id:crypto.randomUUID(),name:name.toUpperCase(),icon:document.getElementById("fIcon").value||"◇",expenses:[]});save();closeModal();render()})}
-function editCurrentCategory(){let c=data.categories.find(x=>x.id===currentCategory);if(c)openCategory(c)}
-function deleteCurrentCategory(){let c=data.categories.find(x=>x.id===currentCategory);if(!c)return;if(!confirm("Удалить категорию вместе со всеми расходами?"))return;data.categories=data.categories.filter(x=>x.id!==currentCategory);currentCategory=null;save();render();showView("garage")}
-function openExpense(existing){let c=data.categories.find(x=>x.id===currentCategory)||data.categories[0];if(!c)return;let opts=data.categories.map(x=>'<option value="'+x.id+'" '+(x.id===(existing?.categoryId||c.id)?"selected":"")+'>'+esc(x.name)+'</option>').join("");openModal(existing?"ИЗМЕНИТЬ РАСХОД":"НОВЫЙ РАСХОД",'<label class="field"><span>ПОКУПКА / ОПИСАНИЕ</span><input id="fName" maxlength="70" value="'+esc(existing?.name||"")+'" placeholder="например, детали подвески"></label><label class="field"><span>КАТЕГОРИЯ</span><select id="fCategory">'+opts+'</select></label><label class="field"><span>AMOUNT ('+data.currency+')</span><input id="fAmount" type="number" min="0" step="0.01" value="'+(existing?.amount??"")+'" placeholder="0.00"></label><label class="field"><span>ДАТА</span><input id="fDate" type="date" value="'+(existing?.date||new Date().toISOString().slice(0,10))+'"></label><label class="field"><span>ПРИМЕЧАНИЕ (НЕОБЯЗАТЕЛЬНО)</span><textarea id="fNote">'+esc(existing?.note||"")+'</textarea></label>',()=>{let name=document.getElementById("fName").value.trim(),amount=Number(document.getElementById("fAmount").value),catId=document.getElementById("fCategory").value;if(!name||!Number.isFinite(amount)||amount<0)return;let target=data.categories.find(x=>x.id===catId);if(existing){let old=data.categories.find(x=>x.expenses.some(e=>e.id===existing.id));if(old)old.expenses=old.expenses.filter(e=>e.id!==existing.id)}target.expenses.push({id:existing?.id||crypto.randomUUID(),name,amount,date:document.getElementById("fDate").value,note:document.getElementById("fNote").value.trim()});currentCategory=catId;save();closeModal();render();showView("categoryView")})}
-function editExpense(id){let c=data.categories.find(x=>x.id===currentCategory),e=c?.expenses.find(x=>x.id===id);if(e)openExpense({...e,categoryId:c.id})}
-function deleteExpense(id){let c=data.categories.find(x=>x.id===currentCategory);if(!c||!confirm("Удалить этот расход?"))return;c.expenses=c.expenses.filter(x=>x.id!==id);save();render()}
-function setCurrency(v){data.currency=v;save();render()}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mondeo-garage-backup.json";a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.categories)||!x.currency)throw 0;data=x;save();render();alert("Резервная копия загружена.")}catch(_){alert("Неверный файл резервной копии.")}};r.readAsText(f)}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+const KEY='mondeo-garage-minimal-v1';
+const seed=['ПОКУПКА','ДВИГАТЕЛЬ','ПОДВЕСКА','КОЛЁСА И ШИНЫ','ТОРМОЗА','КУЗОВ','ЭКСТЕРЬЕР','САЛОН','ДРУГОЕ'];
+let data=readData(),expanded=null,action=null;
+function readData(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.categories))return d}catch(e){}return{currency:'BYN',categories:seed.map((name,i)=>({id:'c'+i,name,expenses:[]}))}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function fmt(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Number(n)||0)}
+function sum(c){return c.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
+function total(){return data.categories.reduce((s,c)=>s+sum(c),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ document.getElementById('total').textContent=fmt(total())+' '+data.currency;
+ document.getElementById('categories').innerHTML=data.categories.map((c,i)=>{
+  const open=expanded===c.id;
+  const rows=c.expenses.map(e=>'<div class="expense"><div><span class="expense-name">'+esc(e.name)+'</span><span class="expense-date">'+esc(e.date||'')+'</span></div><span class="expense-amount">'+fmt(e.amount)+' '+data.currency+'</span><button class="expense-edit" data-edit-expense="'+c.id+'|'+e.id+'" aria-label="Изменить расход">·</button></div>').join('');
+  return '<article class="category"><div class="category-line"><span class="index">'+String(i+1).padStart(2,'0')+'</span><button class="add cat-name" data-expand="'+c.id+'" style="text-align:left">'+esc(c.name)+'</button><span class="cat-sum">'+fmt(sum(c))+' '+data.currency+'</span><button class="cat-toggle" data-expand="'+c.id+'">'+(open?'−':'+')+'</button></div>'+(open?'<div class="category-tools"><button class="text-action" data-add-expense="'+c.id+'">＋ РАСХОД</button><button class="text-action" data-edit-category="'+c.id+'">ИЗМЕНИТЬ</button><button class="text-action" data-delete-category="'+c.id+'">УДАЛИТЬ</button></div><div class="expenses">'+(rows||'<div class="empty">ПОКА НЕТ ЗАПИСЕЙ</div>')+'</div>':'')+'</article>'
+ }).join('');
+}
+function openModal(title,fields,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('modalFields').innerHTML=fields;action=fn;document.getElementById('modalBackdrop').classList.add('open')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');action=null}
+function field(label,id,value,placeholder,type='text'){return '<label class="field"><span>'+label+'</span><input id="'+id+'" type="'+type+'" value="'+esc(value||'')+'" placeholder="'+esc(placeholder||'')+'" '+(type==='number'?'min="0" step="0.01"':'')+'></label>'}
+function categoryModal(c){openModal(c?'ИЗМЕНИТЬ КАТЕГОРИЮ':'НОВАЯ КАТЕГОРИЯ',field('НАЗВАНИЕ','fName',c?.name,'например, ВЫХЛОП'),()=>{const name=document.getElementById('fName').value.trim();if(!name)return;if(c)c.name=name.toUpperCase();else data.categories.push({id:crypto.randomUUID(),name:name.toUpperCase(),expenses:[]});persist();closeModal();render()})}
+function expenseModal(c,e){openModal(e?'ИЗМЕНИТЬ РАСХОД':'НОВЫЙ РАСХОД',field('ОПИСАНИЕ','fName',e?.name,'например, масло')+field('СУММА · '+data.currency,'fAmount',e?.amount,'0.00','number')+field('ДАТА','fDate',e?.date||new Date().toISOString().slice(0,10),'','date'),()=>{const name=document.getElementById('fName').value.trim(),amount=Number(document.getElementById('fAmount').value),date=document.getElementById('fDate').value;if(!name||!Number.isFinite(amount)||amount<0)return;if(e){e.name=name;e.amount=amount;e.date=date}else c.expenses.push({id:crypto.randomUUID(),name,amount,date});persist();closeModal();render()})}
+document.getElementById('addCategory').onclick=()=>categoryModal(null);
+document.getElementById('cancel').onclick=closeModal;
+document.getElementById('save').onclick=()=>action&&action();
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+document.getElementById('categories').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.expand){expanded=expanded===b.dataset.expand?null:b.dataset.expand;render();return}
+ if(b.dataset.addExpense){const c=data.categories.find(x=>x.id===b.dataset.addExpense);expenseModal(c);return}
+ if(b.dataset.editCategory){const c=data.categories.find(x=>x.id===b.dataset.editCategory);categoryModal(c);return}
+ if(b.dataset.deleteCategory){const c=data.categories.find(x=>x.id===b.dataset.deleteCategory);if(c&&confirm('Удалить категорию и все её записи?')){data.categories=data.categories.filter(x=>x.id!==c.id);expanded=null;persist();render()}return}
+ if(b.dataset.editExpense){const [cid,eid]=b.dataset.editExpense.split('|'),c=data.categories.find(x=>x.id===cid),ex=c?.expenses.find(x=>x.id===eid);if(ex)expenseModal(c,ex)}
+});
 render();
-</script><style>.car-silhouette{position:relative;overflow:hidden;touch-action:pan-y}#car3d{width:100%;height:100%;min-height:120px;cursor:grab}#car3d canvas{display:block;width:100%;height:100%;outline:none}.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8a9097;font-size:9px;letter-spacing:.16em}@media(max-width:700px){#car3d{min-height:85px}}</style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
-
+import * as THREE from 'three';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const host=document.getElementById('car3d');
 if(host){
-  const scene=new THREE.Scene();
-  const camera=new THREE.OrthographicCamera(-2,2,1,-1,.01,100);
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.12;
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  host.innerHTML='';
-  host.appendChild(renderer.domElement);
-
-  const pmrem=new THREE.PMREMGenerator(renderer);
-  const studio=new RoomEnvironment();
-  scene.environment=pmrem.fromScene(studio,.04).texture;
-  studio.dispose();
-  pmrem.dispose();
-
-  scene.add(new THREE.HemisphereLight(0xffffff,0x727983,1.65));
-  const key=new THREE.DirectionalLight(0xfff8ed,3.0);
-  key.position.set(4,7,5);
-  scene.add(key);
-  const fill=new THREE.DirectionalLight(0xdce8f5,1.65);
-  fill.position.set(-5,3,-4);
-  scene.add(fill);
-  const rim=new THREE.DirectionalLight(0xffffff,2.1);
-  rim.position.set(0,4,-6);
-  scene.add(rim);
-
-  const root=new THREE.Group();
-  scene.add(root);
-  let drag=false,lastX=0,lastY=0,rotY=-.48,rotX=0,zoom=1,modelReady=false;
-  let baseFrustumHeight=2;
-
-  // Soft studio contact shadow, kept separate from the vehicle.
-  const shadowCanvas=document.createElement('canvas');
-  shadowCanvas.width=256;shadowCanvas.height=256;
-  const ctx=shadowCanvas.getContext('2d');
-  const grad=ctx.createRadialGradient(128,128,8,128,128,122);
-  grad.addColorStop(0,'rgba(25,31,38,.22)');
-  grad.addColorStop(.48,'rgba(25,31,38,.10)');
-  grad.addColorStop(1,'rgba(25,31,38,0)');
-  ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
-  const shadow=new THREE.Mesh(
-    new THREE.PlaneGeometry(1,1),
-    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false})
-  );
-  shadow.rotation.x=-Math.PI/2;
-  shadow.position.y=-.82;
-  shadow.scale.set(4.7,2.0,1);
-  scene.add(shadow);
-
-  new GLTFLoader().load(
-    'https://raw.githubusercontent.com/WebWklep/MONDEO/main/assets/3d-model/mondeo-clipper.glb',
-    g=>{
-      const model=g.scene;
-      const originalBox=new THREE.Box3().setFromObject(model);
-      const originalSize=originalBox.getSize(new THREE.Vector3());
-      const originalCenter=originalBox.getCenter(new THREE.Vector3());
-      model.position.sub(originalCenter);
-      model.scale.setScalar(3.8/Math.max(originalSize.x,originalSize.y,originalSize.z));
-
-      // Preserve the model's textures and colors, but give every surface a refined clear-coated studio finish.
-      model.traverse(obj=>{
-        if(!obj.isMesh)return;
-        obj.frustumCulled=false;
-        const polish=m=>{
-          const p=new THREE.MeshPhysicalMaterial().copy(m);
-          p.roughness=Math.min(m.roughness??.65,.34);
-          p.metalness=Math.max(m.metalness??0,.16);
-          p.clearcoat=.82;
-          p.clearcoatRoughness=.2;
-          p.envMapIntensity=1.25;
-          return p;
-        };
-        obj.material=Array.isArray(obj.material)?obj.material.map(polish):polish(obj.material);
-      });
-
-      root.add(model);
-      const box=new THREE.Box3().setFromObject(root);
-      const size=box.getSize(new THREE.Vector3());
-      const radius=box.getBoundingSphere(new THREE.Sphere()).radius;
-      shadow.position.y=box.min.y-.025;
-      shadow.scale.set(Math.max(size.x,size.z)*1.35,Math.max(size.x,size.z)*.58,1);
-      camera.position.set(0,radius*.58,radius*3.2);
-      camera.lookAt(0,0,0);
-      modelReady=true;
-      fitCamera();
-      host.querySelector('.model-loading')?.remove();
-    },
-    undefined,
-    err=>{
-      const label=document.createElement('div');
-      label.className='model-loading';
-      label.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ МОДЕЛЬ';
-      host.appendChild(label);
-      console.error(err);
-    }
-  );
-
-  function fitCamera(){
-    const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1),aspect=w/h;
-    renderer.setSize(w,h,false);
-    camera.left=-baseFrustumHeight*aspect/2;
-    camera.right=baseFrustumHeight*aspect/2;
-    camera.top=baseFrustumHeight/2;
-    camera.bottom=-baseFrustumHeight/2;
-    camera.updateProjectionMatrix();
-  }
-  function resize(){
-    const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);
-    if(modelReady){
-      const box=new THREE.Box3().setFromObject(root);
-      const size=box.getSize(new THREE.Vector3());
-      const aspect=w/h;
-      const horizontalSpan=Math.hypot(size.x,size.z)*1.12;
-      baseFrustumHeight=Math.max(size.y*1.9,horizontalSpan/aspect*1.08);
-    }
-    fitCamera();
-  }
-  new ResizeObserver(resize).observe(host);
-  window.addEventListener('resize',resize);
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.01,100);
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
+ host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x737982,2.0));
+ const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(4,7,5);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xdfe8f2,1.25);fill.position.set(-5,3,-4);scene.add(fill);
+ const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(0,4,-6);scene.add(rim);
+ const root=new THREE.Group();scene.add(root);
+ let dragging=false,lastX=0,lastY=0,rotY=-.5,rotX=0,fitDistance=6,zoom=1;
+ const loading=document.getElementById('loading');
+ const loader=new GLTFLoader();
+ loader.load('./assets/3d-model/mondeo-clipper.glb',g=>{
+  const model=g.scene;
+  const bounds=new THREE.Box3().setFromObject(model);
+  const size=bounds.getSize(new THREE.Vector3());
+  const center=bounds.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+  model.scale.setScalar(3.7/Math.max(size.x,size.y,size.z));
+  model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
+  root.add(model);
+  const sphere=new THREE.Box3().setFromObject(root).getBoundingSphere(new THREE.Sphere());
+  fitDistance=Math.max(sphere.radius*2.8,.5);
+  camera.position.set(0,sphere.radius*.5,fitDistance);
+  camera.lookAt(0,0,0);
+  loading?.remove();
   resize();
-
-  host.addEventListener('pointerdown',e=>{
-    drag=true;lastX=e.clientX;lastY=e.clientY;
-    host.setPointerCapture(e.pointerId);
-  });
-  host.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    rotY+=(e.clientX-lastX)*.009;
-    rotX=Math.max(-.38,Math.min(.38,rotX+(e.clientY-lastY)*.004));
-    lastX=e.clientX;lastY=e.clientY;
-  });
-  const stopDrag=()=>drag=false;
-  host.addEventListener('pointerup',stopDrag);
-  host.addEventListener('pointercancel',stopDrag);
-  host.addEventListener('wheel',e=>{
-    e.preventDefault();
-    zoom=Math.max(.82,Math.min(1.35,zoom+e.deltaY*.0008));
-  },{passive:false});
-
-  function animate(){
-    requestAnimationFrame(animate);
-    if(!drag)rotY+=.0014;
-    root.rotation.set(rotX,rotY,0);
-    camera.zoom=zoom;
-    camera.updateProjectionMatrix();
-    renderer.render(scene,camera);
-  }
-  animate();
+ },undefined,error=>{
+  console.error('Mondeo GLB load failed:',error);
+  if(loading)loading.textContent='МОДЕЛЬ НЕ ЗАГРУЗИЛАСЬ';
+ });
+ function resize(){const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);resize();
+ host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
+ host.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX=Math.max(-.35,Math.min(.35,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY});
+ const stop=()=>dragging=false;host.addEventListener('pointerup',stop);host.addEventListener('pointercancel',stop);
+ host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.75,Math.min(1.4,zoom+e.deltaY*.001))},{passive:false});
+ function animate(){requestAnimationFrame(animate);if(!dragging)rotY+=.006;root.rotation.set(rotX,rotY,0);camera.position.z=fitDistance/zoom;camera.lookAt(0,0,0);renderer.render(scene,camera)}
+ animate();
 }
-</script></body></html>
+</script>
+</body>
+</html>
