@@ -169,28 +169,160 @@ render();
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+
 const host=document.getElementById('car3d');
 if(host){
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.01,1000);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.innerHTML='';host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x747b83,2));
-const key=new THREE.DirectionalLight(0xffffff,2.8);key.position.set(4,7,5);scene.add(key);
-const fill=new THREE.DirectionalLight(0xdce8f5,1.25);fill.position.set(-5,3,-4);scene.add(fill);
-const root=new THREE.Group();scene.add(root);
-let drag=false,lastX=0,lastY=0,rotY=-.48,rotX=0,zoom=1;
-new GLTFLoader().load('https://raw.githubusercontent.com/WebWklep/MONDEO/main/assets/3d-model/mondeo-clipper.glb',g=>{
-const model=g.scene,box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-model.position.sub(center);model.scale.setScalar(3.6/Math.max(size.x,size.y,size.z));root.add(model);
-const s=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
-const radius=new THREE.Box3().setFromObject(root).getBoundingSphere(new THREE.Sphere()).radius;camera.position.set(0,radius*.48,radius*3.25);camera.lookAt(0,0,0);host.querySelector('.model-loading')?.remove();
-},undefined,err=>{const label=document.createElement('div');label.className='model-loading';label.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ МОДЕЛЬ';host.appendChild(label);console.error(err)});
-function resize(){const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(host);resize();
-host.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
-host.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.009;rotX=Math.max(-.45,Math.min(.45,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY});
-host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
-host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.7,Math.min(1.6,zoom+e.deltaY*.001));},{passive:false});
-function animate(){requestAnimationFrame(animate);if(!drag)rotY+=0.0018;root.rotation.set(rotX,rotY,0);camera.zoom=zoom;camera.updateProjectionMatrix();renderer.render(scene,camera)}animate();
+  const scene=new THREE.Scene();
+  const camera=new THREE.OrthographicCamera(-2,2,1,-1,.01,100);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.innerHTML='';
+  host.appendChild(renderer.domElement);
+
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  const studio=new RoomEnvironment();
+  scene.environment=pmrem.fromScene(studio,.04).texture;
+  studio.dispose();
+  pmrem.dispose();
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x727983,1.65));
+  const key=new THREE.DirectionalLight(0xfff8ed,3.0);
+  key.position.set(4,7,5);
+  scene.add(key);
+  const fill=new THREE.DirectionalLight(0xdce8f5,1.65);
+  fill.position.set(-5,3,-4);
+  scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xffffff,2.1);
+  rim.position.set(0,4,-6);
+  scene.add(rim);
+
+  const root=new THREE.Group();
+  scene.add(root);
+  let drag=false,lastX=0,lastY=0,rotY=-.48,rotX=0,zoom=1,modelReady=false;
+  let baseFrustumHeight=2;
+
+  // Soft studio contact shadow, kept separate from the vehicle.
+  const shadowCanvas=document.createElement('canvas');
+  shadowCanvas.width=256;shadowCanvas.height=256;
+  const ctx=shadowCanvas.getContext('2d');
+  const grad=ctx.createRadialGradient(128,128,8,128,128,122);
+  grad.addColorStop(0,'rgba(25,31,38,.22)');
+  grad.addColorStop(.48,'rgba(25,31,38,.10)');
+  grad.addColorStop(1,'rgba(25,31,38,0)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
+  const shadow=new THREE.Mesh(
+    new THREE.PlaneGeometry(1,1),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false})
+  );
+  shadow.rotation.x=-Math.PI/2;
+  shadow.position.y=-.82;
+  shadow.scale.set(4.7,2.0,1);
+  scene.add(shadow);
+
+  new GLTFLoader().load(
+    'https://raw.githubusercontent.com/WebWklep/MONDEO/main/assets/3d-model/mondeo-clipper.glb',
+    g=>{
+      const model=g.scene;
+      const originalBox=new THREE.Box3().setFromObject(model);
+      const originalSize=originalBox.getSize(new THREE.Vector3());
+      const originalCenter=originalBox.getCenter(new THREE.Vector3());
+      model.position.sub(originalCenter);
+      model.scale.setScalar(3.8/Math.max(originalSize.x,originalSize.y,originalSize.z));
+
+      // Preserve the model's textures and colors, but give every surface a refined clear-coated studio finish.
+      model.traverse(obj=>{
+        if(!obj.isMesh)return;
+        obj.frustumCulled=false;
+        const polish=m=>{
+          const p=new THREE.MeshPhysicalMaterial().copy(m);
+          p.roughness=Math.min(m.roughness??.65,.34);
+          p.metalness=Math.max(m.metalness??0,.16);
+          p.clearcoat=.82;
+          p.clearcoatRoughness=.2;
+          p.envMapIntensity=1.25;
+          return p;
+        };
+        obj.material=Array.isArray(obj.material)?obj.material.map(polish):polish(obj.material);
+      });
+
+      root.add(model);
+      const box=new THREE.Box3().setFromObject(root);
+      const size=box.getSize(new THREE.Vector3());
+      const radius=box.getBoundingSphere(new THREE.Sphere()).radius;
+      shadow.position.y=box.min.y-.025;
+      shadow.scale.set(Math.max(size.x,size.z)*1.35,Math.max(size.x,size.z)*.58,1);
+      camera.position.set(0,radius*.58,radius*3.2);
+      camera.lookAt(0,0,0);
+      modelReady=true;
+      fitCamera();
+      host.querySelector('.model-loading')?.remove();
+    },
+    undefined,
+    err=>{
+      const label=document.createElement('div');
+      label.className='model-loading';
+      label.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ МОДЕЛЬ';
+      host.appendChild(label);
+      console.error(err);
+    }
+  );
+
+  function fitCamera(){
+    const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1),aspect=w/h;
+    renderer.setSize(w,h,false);
+    camera.left=-baseFrustumHeight*aspect/2;
+    camera.right=baseFrustumHeight*aspect/2;
+    camera.top=baseFrustumHeight/2;
+    camera.bottom=-baseFrustumHeight/2;
+    camera.updateProjectionMatrix();
+  }
+  function resize(){
+    const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);
+    if(modelReady){
+      const box=new THREE.Box3().setFromObject(root);
+      const size=box.getSize(new THREE.Vector3());
+      const aspect=w/h;
+      const horizontalSpan=Math.hypot(size.x,size.z)*1.12;
+      baseFrustumHeight=Math.max(size.y*1.9,horizontalSpan/aspect*1.08);
+    }
+    fitCamera();
+  }
+  new ResizeObserver(resize).observe(host);
+  window.addEventListener('resize',resize);
+  resize();
+
+  host.addEventListener('pointerdown',e=>{
+    drag=true;lastX=e.clientX;lastY=e.clientY;
+    host.setPointerCapture(e.pointerId);
+  });
+  host.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    rotY+=(e.clientX-lastX)*.009;
+    rotX=Math.max(-.38,Math.min(.38,rotX+(e.clientY-lastY)*.004));
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  const stopDrag=()=>drag=false;
+  host.addEventListener('pointerup',stopDrag);
+  host.addEventListener('pointercancel',stopDrag);
+  host.addEventListener('wheel',e=>{
+    e.preventDefault();
+    zoom=Math.max(.82,Math.min(1.35,zoom+e.deltaY*.0008));
+  },{passive:false});
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!drag)rotY+=.0014;
+    root.rotation.set(rotX,rotY,0);
+    camera.zoom=zoom;
+    camera.updateProjectionMatrix();
+    renderer.render(scene,camera);
+  }
+  animate();
 }
 </script></body></html>
