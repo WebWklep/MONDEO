@@ -1,126 +1,83 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909">
-<title>MONDEO — TECH SPEC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>MONDEO — GARAGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#101010;--ink:#f0f0ef;--dim:#858585;--line:#343434;--mono:"IBM Plex Mono",monospace;--sans:Inter,Arial,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
-button{color:inherit;cursor:pointer}
-body{min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#252525 0%,#101010 34%,#080808 75%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.app{width:min(100%,760px);margin:0 auto;padding:20px 20px 110px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 24px}
-.brand{font-size:11px;font-weight:800;letter-spacing:.18em}
-.top-right{font:9px var(--mono);letter-spacing:.1em;color:#888}
-.sheet{position:relative;background:transparent;border:0;box-shadow:none;padding:8px 0 34px;min-height:70vh}
-.rule{height:1px;background:linear-gradient(90deg,transparent,#ffffff42 12%,#ffffff42 88%,transparent);opacity:.55;margin:15px 0}
-.rule.short{width:100%;margin:12px 0 19px}
-.doc-head{text-align:center;font:500 19px var(--mono);letter-spacing:.12em;margin:19px 0 4px}
-.vehicle{font:500 clamp(13px,3.2vw,19px)/1.5 var(--mono);letter-spacing:.025em;margin:21px 0 18px;text-transform:uppercase}
-.section{border-top:1px solid #ffffff24;padding:13px 0 11px}
-.section-head{display:flex;align-items:center;gap:12px;min-height:25px}
-.section-name{flex:1;text-align:left;border:0;background:none;padding:0;font:500 12px var(--mono);letter-spacing:.12em;color:#c5c5c5;text-transform:uppercase}
-.section-controls{display:flex;align-items:center;gap:7px}
-.icon-btn{width:27px;height:27px;border:0;background:transparent;color:#777;font-size:17px;border-radius:50%}
-.icon-btn:active{background:#ffffff18}
-.rows{padding-top:7px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto 27px;align-items:baseline;gap:9px;min-height:26px;font:400 clamp(11px,2.7vw,15px)/1.35 var(--mono);letter-spacing:.015em}
-.row-label{min-width:0;overflow-wrap:anywhere;color:#d4d4d4}
-.row-value{color:#f3f3f3;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
-.row-edit{align-self:center;border:0;background:none;color:#777;font-size:14px;padding:3px}
-.row.child{margin-left:18px;border-left:1px solid #ffffff25;padding-left:10px;font-size:11px}
-.row.child .row-label{color:#929292}
-.row.child .row-value{color:#bdbdbd}
-.empty{font:10px var(--mono);color:#686868;padding:8px 0}
-.add-line{margin:8px 0 0 0;border:0;background:none;color:#858585;font:9px var(--mono);letter-spacing:.09em;padding:5px 0}
-.add-line b{font-size:14px;font-weight:400;margin-right:5px}
-.footer{margin-top:24px;display:flex;justify-content:space-between;color:#626262;font:8px var(--mono);letter-spacing:.12em}
-.glassbar{position:fixed;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #ffffff25;border-radius:24px;background:linear-gradient(145deg,#ffffff28,#ffffff0c);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 10px 35px #0009,inset 0 1px 0 #ffffff35}
-.glass-btn{height:43px;min-width:45px;padding:0 17px;border:1px solid #ffffff17;border-radius:17px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:inset 0 1px 0 #ffffff25,0 3px 9px #0005;color:#f5f5f5;font-size:12px;font-weight:600;letter-spacing:.02em}
-.glass-btn.primary{background:linear-gradient(145deg,#f3f3f3,#a7a7a7);color:#111;border-color:#fff8}
-.glass-btn:active{transform:scale(.97)}
-.modal-bg{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0009;backdrop-filter:blur(8px)}
-.modal-bg.open{display:flex}
-.modal{width:min(100%,440px);padding:22px;border:1px solid #ffffff28;border-radius:25px;background:linear-gradient(145deg,#292929ed,#111111f2);backdrop-filter:blur(30px);box-shadow:0 20px 80px #000b}
-.modal h2{margin:0 0 19px;font-size:11px;letter-spacing:.15em}
-.field{display:block;margin:13px 0}
-.field span{display:block;margin-bottom:7px;color:#929292;font:9px var(--mono);letter-spacing:.1em}
-.field input{width:100%;border:0;border-bottom:1px solid #555;border-radius:0;background:transparent;color:white;padding:9px 0;outline:none;font:13px var(--mono)}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
-.modal-actions button{border:1px solid #ffffff24;border-radius:14px;background:#ffffff0e;padding:11px 16px;font-size:11px}
-.modal-actions .save{background:#eee;color:#111;border-color:#eee;font-weight:700}
-@media(min-width:650px){.app{padding-top:30px}.sheet{padding-top:36px}.row{min-height:29px}}
-@media(prefers-reduced-motion:no-preference){.section,.row,.glassbar{transition:all .2s ease}.glass-btn{transition:transform .15s ease,background .2s ease}}
-</style>
-</head>
-<body>
+:root{color-scheme:dark;--bg:#090909;--ink:#f4f4f2;--muted:#85858a;--line:#ffffff20;--soft:#ffffff0b;--mono:"IBM Plex Mono",monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% -18%,#282828 0%,#111 36%,#080808 76%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}.app{width:min(100%,700px);margin:auto;padding:22px 22px 125px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 34px}.brand{font-size:12px;font-weight:800;letter-spacing:.17em}.status{font:9px var(--mono);color:#777;letter-spacing:.1em}
+.hero{margin-bottom:28px}.eyebrow{font:9px var(--mono);letter-spacing:.16em;color:#89898d;margin-bottom:9px}.hero h1{font-size:clamp(28px,8vw,42px);line-height:1;font-weight:650;letter-spacing:-.065em;margin:0}.hero p{margin:10px 0 0;color:#888;font:10px var(--mono);letter-spacing:.06em}
+.search-wrap{position:relative;margin:0 0 22px}.search{width:100%;height:46px;border-radius:15px;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff13,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:0 15px 0 42px;color:#eee;outline:none;font-size:13px}.search::placeholder{color:#777}.search-icon{position:absolute;left:15px;top:14px;color:#888;font-size:15px}
+.quick-tags{display:flex;gap:7px;overflow:auto;padding:0 0 17px;scrollbar-width:none}.quick-tags::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid #ffffff20;border-radius:20px;padding:7px 11px;background:#ffffff08;color:#aaa;font:9px var(--mono)}.chip.active{background:#eee;color:#111;border-color:#eee}
+.list{border-top:1px solid var(--line)}.entry{border-bottom:1px solid var(--line)}.entry-head{width:100%;min-height:58px;display:flex;align-items:center;gap:13px;text-align:left;background:none;border:0;padding:0 2px}.entry-icon{width:29px;height:29px;display:grid;place-items:center;border:1px solid #ffffff22;border-radius:10px;background:linear-gradient(145deg,#ffffff18,#ffffff06);color:#ddd;font-size:12px;flex:none}.entry-copy{min-width:0;flex:1}.entry-title{font-size:13px;font-weight:600;letter-spacing:-.02em}.entry-sub{font:9px var(--mono);color:#777;margin-top:4px;letter-spacing:.04em}.chevron{color:#777;font-size:16px;transition:transform .22s}.entry.open .chevron{transform:rotate(90deg)}
+.entry-body{display:none;padding:0 0 17px 42px}.entry.open .entry-body{display:block;animation:reveal .2s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.spec-row{display:flex;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid #ffffff12;font:11px var(--mono)}.spec-row span:first-child{color:#929297}.spec-row span:last-child{text-align:right;white-space:pre-wrap}.small-action{border:0;background:none;color:#a6a6aa;font:9px var(--mono);letter-spacing:.08em;padding:12px 0 0}
+.note{padding:11px 0;border-bottom:1px solid #ffffff12}.note-title{font-size:12px;font-weight:600}.note-text{font-size:11px;line-height:1.55;color:#aaa;margin-top:5px;white-space:pre-wrap}.note-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.tag{font:9px var(--mono);color:#aaa;background:#ffffff0c;border:1px solid #ffffff14;border-radius:6px;padding:4px 6px}.note-date{font:9px var(--mono);color:#666}
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.id-cell{padding:9px 0;border-bottom:1px solid #ffffff12}.id-label{font:9px var(--mono);color:#777;letter-spacing:.09em}.id-value{font:11px var(--mono);margin-top:5px;overflow-wrap:anywhere}.id-empty{color:#666}
+.empty{font:10px var(--mono);color:#777;padding:14px 0}.bottom-note{margin-top:26px;color:#555;font:8px var(--mono);letter-spacing:.13em;display:flex;justify-content:space-between}
+.toolbar{position:fixed;z-index:5;left:50%;bottom:calc(17px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(145deg,#ffffff30,#ffffff0d);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 12px 38px #000b,inset 0 1px 0 #ffffff35}
+.tool{height:43px;min-width:48px;padding:0 16px;border:1px solid #ffffff15;border-radius:16px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);box-shadow:inset 0 1px 0 #ffffff1b;color:#eee;font-size:11px;font-weight:600}.tool.primary{background:linear-gradient(145deg,#fff,#bdbdbd);color:#111;border-color:#fff}.tool:active{transform:scale(.97)}
+.modal-bg{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0009;backdrop-filter:blur(9px)}.modal-bg.open{display:flex}.modal{width:min(100%,450px);padding:22px;border:1px solid #ffffff2a;border-radius:25px;background:linear-gradient(145deg,#303030f2,#111111f5);backdrop-filter:blur(32px);box-shadow:0 20px 80px #000b}.modal h2{margin:0 0 19px;font-size:11px;letter-spacing:.14em}.field{display:block;margin:13px 0}.field span{display:block;margin-bottom:7px;color:#999;font:9px var(--mono);letter-spacing:.1em}.field input,.field textarea{width:100%;border:0;border-bottom:1px solid #555;border-radius:0;background:transparent;color:#fff;padding:9px 0;outline:none;font:13px var(--mono);resize:vertical}.field textarea{min-height:90px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.actions button{border:1px solid #ffffff24;border-radius:14px;background:#ffffff0e;padding:11px 16px;font-size:11px}.actions .save{background:#eee;color:#111;border-color:#eee;font-weight:700}
+@media(min-width:650px){.app{padding-top:32px}.entry-head{min-height:64px}.entry-body{padding-left:45px}}
+@media(max-width:390px){.app{padding-left:17px;padding-right:17px}.id-grid{grid-template-columns:1fr 1fr;gap:0 12px}.tool{padding:0 13px}}
+@media(prefers-reduced-motion:no-preference){.entry-head,.tool,.chip{transition:all .18s ease}}
+</style></head><body>
 <main class="app">
-<header class="top"><div class="brand">MONDEO / CLIPPER</div><div class="top-right">PERSONAL TECH FILE&nbsp; · &nbsp;001</div></header>
-<article class="sheet">
-<div class="rule"></div>
-<div class="doc-head">TECH SPEC</div>
-<div class="rule"></div>
-<div class="vehicle" id="vehicleTitle">FORD MONDEO II TURNIER [Clipper]<br>BNP / 1997 / ZETEC SILVERTOP</div>
-<div class="rule"></div>
-<div id="sections"></div>
-<div class="footer"><span>MONDEO MK II · GARAGE FILE</span><span id="saved">LOCAL DATA</span></div>
-</article>
+<header class="top"><div class="brand">MONDEO / CLIPPER</div><div class="status">GARAGE DATABASE · 001</div></header>
+<section class="hero"><div class="eyebrow">PERSONAL VEHICLE ARCHIVE</div><h1>Mondeo.</h1><p>MK II · TURNIER · 1997</p></section>
+<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" id="search" placeholder="Поиск по записям, словам и #тегам…" autocomplete="off"></div>
+<div class="quick-tags" id="quickTags"></div>
+<div class="list" id="mainList"></div>
+<div class="bottom-note"><span>MONDEO MK II · PRIVATE ARCHIVE</span><span id="saveState">ON THIS DEVICE</span></div>
 </main>
-<nav class="glassbar" aria-label="Действия">
-<button class="glass-btn" id="editTitle">EDIT INFO</button>
-<button class="glass-btn primary" id="addSection">＋ SECTION</button>
-<button class="glass-btn" id="reset">RESET</button>
-</nav>
-<div class="modal-bg" id="modalBg"><section class="modal"><h2 id="modalTitle">EDIT ENTRY</h2><div id="fields"></div><div class="modal-actions"><button id="cancel">CANCEL</button><button class="save" id="save">SAVE</button></div></section></div>
+<nav class="toolbar"><button class="tool" id="addNote">＋ ЗАПИСЬ</button><button class="tool primary" id="addSpec">＋ РАЗДЕЛ</button><button class="tool" id="editID">ID / VIN</button></nav>
+<div class="modal-bg" id="modalBg"><section class="modal"><h2 id="modalTitle">NEW ENTRY</h2><div id="fields"></div><div class="actions"><button id="cancel">ОТМЕНА</button><button class="save" id="save">СОХРАНИТЬ</button></div></section></div>
 <script>
-const STORE='mondeo-tech-file-v2';
-const initial={
- title:'FORD MONDEO II TURNIER [Clipper]|BNP / 1997 / ZETEC SILVERTOP',
- sections:[
-  {id:'s1',name:'COLOR',open:true,items:[{id:'a1',label:'COLOR',value:'MOONDUST SILVER'},{id:'a2',label:'PAINT CODE',value:'2431C (61)'}]},
-  {id:'s2',name:'ENGINE',open:true,items:[{id:'a3',label:'ENGINE',value:'2.0 ZETEC-E 16V'},{id:'a4',label:'CODE',value:'NGA (HYD. LIFT)'},{id:'a5',label:'POWER',value:'131 HP / 96 KW'},{id:'a6',label:'TORQUE',value:'176 NM @ 3700'},{id:'a7',label:'TIMING',value:'BELT (60K KM)'},{id:'a8',label:'FUEL',value:'PETROL (RON 95)'}]},
-  {id:'s3',name:'DRIVETRAIN',open:true,items:[{id:'a9',label:'DRIVE',value:'FWD'},{id:'a10',label:'GEARBOX',value:'5MT (MTX75)'}]},
-  {id:'s4',name:'CAPACITIES',open:true,items:[{id:'a11',label:'ENGINE OIL',value:'4.25 L (5W-30)'},{id:'a12',label:'GEARBOX OIL',value:'2.6 L (75W-90)'},{id:'a13',label:'COOLANT',value:'6.6 L'},{id:'a14',label:'FUEL TANK',value:'61.5 L'},{id:'a15',label:'SPARK PLUGS',value:'1.3 MM PLATINUM'}]},
-  {id:'s5',name:'WEIGHT & WHEELS',open:true,items:[{id:'a16',label:'WEIGHT',value:'1320 / 1950 KG'},{id:'a17',label:'WHEELS',value:'4×108 / CB 63.3'},{id:'a18',label:'TIRES',value:'—'}]}
- ]
-};
-let data=load(),editAction=null;
-function load(){try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&Array.isArray(x.sections))return x}catch(e){}return structuredClone(initial)}
-function save(){localStorage.setItem(STORE,JSON.stringify(data));document.getElementById('saved').textContent='SAVED · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
-function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const KEY='mondeo-archive-v3';
+const seed={id:{vin:'',plate:'',body:'BNP',year:'1997',engine:'2.0 Zetec-E',code:'NGA',color:'Moondust Silver',paint:'2431C (61)'},specs:[
+{id:'sp1',name:'Двигатель',open:false,items:[['Объём','2.0 L'],['Тип','Zetec-E 16V'],['Мощность','131 HP / 96 kW'],['Крутящий момент','176 Nm @ 3700'],['Топливо','Petrol · RON 95']]},
+{id:'sp2',name:'Трансмиссия',open:false,items:[['Привод','FWD'],['КПП','5MT · MTX75']]},
+{id:'sp3',name:'Обслуживание и жидкости',open:false,items:[['Моторное масло','4.25 L · 5W-30'],['Масло КПП','2.6 L · 75W-90'],['Охлаждающая жидкость','6.6 L'],['Топливный бак','61.5 L'],['Свечи','Platinum']]},
+{id:'sp4',name:'Колёса и кузов',open:false,items:[['Разболтовка','4×108'],['Центральное отверстие','63.3 mm'],['Снаряжённая масса','1320 kg']]}
+],notes:[]};
+let db=load(),filterTag='',saveFn=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.id&&Array.isArray(d.specs)&&Array.isArray(d.notes))return d}catch(e){}return structuredClone(seed)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));document.getElementById('saveState').textContent='SAVED · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tagsOf(note){return (note.tags||'').split(/[ ,]+/).filter(Boolean).map(t=>t.startsWith('#')?t:'#'+t)}
+function allTags(){return [...new Set(db.notes.flatMap(tagsOf))].sort()}
 function render(){
- document.getElementById('vehicleTitle').innerHTML=safe(data.title).replace('|','<br>');
- document.getElementById('sections').innerHTML=data.sections.map((s,i)=>'<section class="section"><div class="section-head"><button class="section-name" data-toggle="'+s.id+'">'+String(i+1).padStart(2,'0')+' / '+safe(s.name)+'</button><div class="section-controls"><button class="icon-btn" title="Добавить строку" data-add="'+s.id+'">＋</button><button class="icon-btn" title="Изменить раздел" data-edit-section="'+s.id+'">···</button><button class="icon-btn" title="Свернуть" data-toggle="'+s.id+'">'+(s.open?'−':'+')+'</button></div></div>'+(s.open?'<div class="rows">'+(s.items.length?s.items.map(itemHTML).join(''):'<div class="empty">NO ENTRIES</div>')+'</div>':'')+'</section>').join('');
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ document.getElementById('quickTags').innerHTML=['ALL',...allTags()].map(t=>'<button class="chip '+((filterTag===t||(t==='ALL'&&!filterTag))?'active':'')+'" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('');
+ const matches=n=>{const blob=[n.title,n.text,n.tags].join(' ').toLowerCase();return (!q||blob.includes(q))&&(!filterTag||tagsOf(n).includes(filterTag))};
+ const idFields=[['VIN',db.id.vin],['Госномер',db.id.plate],['Кузов',db.id.body],['Год',db.id.year],['Двигатель',db.id.engine],['Код двигателя',db.id.code],['Цвет',db.id.color],['Код краски',db.id.paint]];
+ const idHtml='<section class="entry" data-entry="id"><button class="entry-head"><span class="entry-icon">⌗</span><span class="entry-copy"><span class="entry-title">ID / Идентификация</span><span class="entry-sub">'+(db.id.vin?'VIN · '+esc(db.id.vin):'VIN, госномер, коды и данные автомобиля')+'</span></span><span class="chevron">›</span></button><div class="entry-body"><div class="id-grid">'+idFields.map(([k,v])=>'<div class="id-cell"><div class="id-label">'+k+'</div><div class="id-value '+(!v?'id-empty':'')+'">'+(v?esc(v):'—')+'</div></div>').join('')+'</div><button class="small-action" data-edit-id>ИЗМЕНИТЬ ДАННЫЕ ↗</button></div></section>';
+ const specs=db.specs.map(s=>'<section class="entry '+(s.open?'open':'')+'" data-entry="'+s.id+'"><button class="entry-head" data-toggle="'+s.id+'"><span class="entry-icon">≡</span><span class="entry-copy"><span class="entry-title">'+esc(s.name)+'</span><span class="entry-sub">'+s.items.length+' ПАРАМЕТРОВ</span></span><span class="chevron">›</span></button><div class="entry-body">'+s.items.map((it,i)=>'<div class="spec-row"><span>'+esc(it[0])+'</span><span>'+esc(it[1])+'</span></div>').join('')+'<button class="small-action" data-edit-spec="'+s.id+'">РЕДАКТИРОВАТЬ РАЗДЕЛ ↗</button></div></section>').join('');
+ const notes=db.notes.filter(matches).sort((a,b)=>(b.created||0)-(a.created||0));
+ const notesHtml='<section class="entry" data-entry="notes"><button class="entry-head" data-toggle="notes"><span class="entry-icon">✎</span><span class="entry-copy"><span class="entry-title">Заметки</span><span class="entry-sub">'+db.notes.length+' ЗАПИСЕЙ · ИДЕИ, РАБОТЫ, ИСТОРИЯ</span></span><span class="chevron">›</span></button><div class="entry-body">'+(notes.length?notes.map(n=>'<article class="note"><div class="note-title">'+esc(n.title||'Без названия')+'</div><div class="note-text">'+esc(n.text)+'</div><div class="note-meta">'+tagsOf(n).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'<span class="note-date">'+esc(n.date||'')+'</span><button class="small-action" data-edit-note="'+n.id+'" style="padding:0 0 0 5px">EDIT</button></div></article>').join(''):'<div class="empty">'+(q||filterTag?'Ничего не найдено':'Пока нет записей. Добавь первую заметку.')+'</div>')+'<button class="small-action" data-new-note>＋ ДОБАВИТЬ ЗАМЕТКУ</button></div></section>';
+ document.getElementById('mainList').innerHTML=idHtml+specs+notesHtml;
+ if(q||filterTag){document.querySelectorAll('.entry').forEach(el=>{if(el.dataset.entry==='notes')el.classList.add('open')})}
 }
-function itemHTML(x){return '<div class="row"><span class="row-label">'+safe(x.label)+'</span><span class="row-value">'+safe(x.value)+'</span><button class="row-edit" data-edit-item="'+x.id+'" aria-label="Edit">···</button></div>'+(x.children||[]).map(c=>'<div class="row child"><span class="row-label">'+safe(c.label)+'</span><span class="row-value">'+safe(c.value)+'</span><button class="row-edit" data-edit-item="'+c.id+'">···</button></div>').join('')}
-function modal(title,html,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('fields').innerHTML=html;editAction=fn;document.getElementById('modalBg').classList.add('open');setTimeout(()=>document.querySelector('#fields input')?.focus(),80)}
-function close(){document.getElementById('modalBg').classList.remove('open');editAction=null}
-function input(label,key,value,placeholder){return '<label class="field"><span>'+label+'</span><input id="'+key+'" value="'+safe(value||'')+'" placeholder="'+safe(placeholder||'')+'"></label>'}
-function editTitle(){const parts=data.title.split('|');modal('VEHICLE INFO',input('MODEL / BODY','v1',parts[0])+input('YEAR / ENGINE','v2',parts[1]),()=>{data.title=document.getElementById('v1').value+'|'+document.getElementById('v2').value;save();close();render()})}
-function editSection(s){modal(s?'EDIT SECTION':'NEW SECTION',input('SECTION NAME','name',s?.name,'e.g. SUSPENSION'),()=>{const v=document.getElementById('name').value.trim();if(!v)return;if(s)s.name=v.toUpperCase();else data.sections.push({id:id(),name:v.toUpperCase(),open:true,items:[]});save();close();render()})}
-function editItem(section,item){modal(item?'EDIT ENTRY':'NEW ENTRY',input('LABEL','label',item?.label,'e.g. ENGINE')+input('VALUE','value',item?.value,'e.g. 2.0 PETROL')+(item?'<label class="field"><span>SUB-ITEM / NOTE (OPTIONAL)</span><input id="child" placeholder="Add a nested note"></label>':''),()=>{const label=document.getElementById('label').value.trim(),value=document.getElementById('value').value.trim();if(!label)return;if(item){item.label=label.toUpperCase();item.value=value;const note=document.getElementById('child')?.value.trim();if(note){item.children=item.children||[];item.children.push({id:id(),label:'NOTE',value:note})}}else section.items.push({id:id(),label:label.toUpperCase(),value});save();close();render()})}
-document.getElementById('sections').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.toggle){const s=data.sections.find(x=>x.id===b.dataset.toggle);s.open=!s.open;save();render();return}
- if(b.dataset.add){const s=data.sections.find(x=>x.id===b.dataset.add);editItem(s);return}
- if(b.dataset.editSection){const s=data.sections.find(x=>x.id===b.dataset.editSection);modal('SECTION SETTINGS',input('SECTION NAME','name',s.name)+ '<div class="field"><span>REMOVE SECTION</span><button id="deleteSection" style="border:1px solid #555;background:transparent;border-radius:12px;padding:9px 12px">DELETE SECTION</button></div>',()=>{s.name=document.getElementById('name').value.trim().toUpperCase()||s.name;save();close();render()});document.getElementById('deleteSection').onclick=()=>{if(confirm('Delete this section and its entries?')){data.sections=data.sections.filter(x=>x.id!==s.id);save();close();render()}};return}
- if(b.dataset.editItem){for(const s of data.sections){let parent=null;function locate(list,p=null){for(const x of list||[]){if(x.id===b.dataset.editItem){parent=p;return x}const found=locate(x.children,x);if(found)return found}return null}const item=locate(s.items);if(item){modal('ENTRY SETTINGS',input('LABEL','label',item.label)+input('VALUE','value',item.value)+'<div class="field"><span>REMOVE ENTRY</span><button id="deleteItem" style="border:1px solid #555;background:transparent;border-radius:12px;padding:9px 12px">DELETE ENTRY</button></div>',()=>{item.label=document.getElementById('label').value.trim().toUpperCase()||item.label;item.value=document.getElementById('value').value;save();close();render()});document.getElementById('deleteItem').onclick=()=>{const list=parent?(parent.children||[]):s.items;const at=list.findIndex(x=>x.id===item.id);if(at>=0)list.splice(at,1);save();close();render()};return}}}
-});
-document.getElementById('editTitle').onclick=editTitle;
-document.getElementById('addSection').onclick=()=>editSection(null);
-document.getElementById('reset').onclick=()=>{if(confirm('Restore the original technical info? Your edits will be replaced.')){data=structuredClone(initial);save();render()}};
-document.getElementById('cancel').onclick=close;
-document.getElementById('save').onclick=()=>editAction&&editAction();
-document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')close()});
+function openModal(title,html,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('fields').innerHTML=html;saveFn=fn;document.getElementById('modalBg').classList.add('open');setTimeout(()=>document.querySelector('#fields input,#fields textarea')?.focus(),70)}
+function closeModal(){document.getElementById('modalBg').classList.remove('open');saveFn=null}
+function field(label,key,value='',placeholder=''){return '<label class="field"><span>'+label+'</span><input id="'+key+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'"></label>'}
+function area(label,key,value='',placeholder=''){return '<label class="field"><span>'+label+'</span><textarea id="'+key+'" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea></label>'}
+function editID(){const keys=[['VIN','vin'],['ГОСНОМЕР','plate'],['КУЗОВ','body'],['ГОД','year'],['ДВИГАТЕЛЬ','engine'],['КОД ДВИГАТЕЛЯ','code'],['ЦВЕТ','color'],['КОД КРАСКИ','paint']];openModal('ID / VEHICLE DATA',keys.map(([l,k])=>field(l,k,db.id[k])).join(''),()=>{keys.forEach(([,k])=>db.id[k]=document.getElementById(k).value.trim());persist();closeModal();render()})}
+function editSpec(s){const values=s?s.items.map(x=>x.join(' | ')).join('\n'):'';openModal(s?'EDIT SPEC SECTION':'NEW SPEC SECTION',field('НАЗВАНИЕ РАЗДЕЛА','specName',s?.name||'')+area('ПАРАМЕТРЫ · ОДНА СТРОКА: НАЗВАНИЕ | ЗНАЧЕНИЕ','specItems',values,'Объём | 2.0 L\nМощность | 131 HP'),()=>{const name=document.getElementById('specName').value.trim();if(!name)return;const items=document.getElementById('specItems').value.split('\n').map(x=>x.split('|').map(v=>v.trim())).filter(x=>x[0]).map(x=>[x[0],x.slice(1).join(' | ')]);if(s){s.name=name;s.items=items}else db.specs.push({id:uid(),name,open:true,items});persist();closeModal();render()})}
+function editNote(n){openModal(n?'EDIT NOTE':'NEW NOTE',field('ЗАГОЛОВОК','noteTitle',n?.title||'','Например, замена ремня ГРМ')+area('ТЕКСТ ЗАМЕТКИ','noteText',n?.text||'','Детали, ссылки, наблюдения…')+field('ХЭШТЕГИ','noteTags',n?.tags||'','#engine #service #parts'),()=>{const title=document.getElementById('noteTitle').value.trim(),text=document.getElementById('noteText').value.trim(),tags=document.getElementById('noteTags').value.trim();if(!title&&!text)return;if(n){n.title=title;n.text=text;n.tags=tags;n.date=new Date().toLocaleDateString('ru-RU')}else db.notes.push({id:uid(),title,text,tags,date:new Date().toLocaleDateString('ru-RU'),created:Date.now()});persist();closeModal();render()})}
+document.getElementById('mainList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.toggle){const el=b.closest('.entry');el.classList.toggle('open');return}if(b.dataset.editId){editID();return}if(b.dataset.editSpec){const s=db.specs.find(x=>x.id===b.dataset.editSpec);editSpec(s);return}if(b.dataset.newNote){editNote();return}if(b.dataset.editNote){editNote(db.notes.find(x=>x.id===b.dataset.editNote));return}if(b.dataset.entry==='id'){b.closest('.entry').classList.toggle('open')}});
+document.getElementById('mainList').addEventListener('click',e=>{if(e.target.closest('[data-entry="id"]')&&!e.target.closest('button'))e.target.closest('.entry').classList.toggle('open')});
+document.getElementById('quickTags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;filterTag=b.dataset.tag==='ALL'?'':b.dataset.tag;render()});
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('addNote').onclick=()=>editNote();
+document.getElementById('addSpec').onclick=()=>editSpec();
+document.getElementById('editID').onclick=editID;
+document.getElementById('cancel').onclick=closeModal;document.getElementById('save').onclick=()=>saveFn&&saveFn();
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
 render();
-</script>
-</body>
-</html>
+</script></body></html>
