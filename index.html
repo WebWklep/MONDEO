@@ -3,177 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>MONDEO / GARAGE LOG</title>
+<meta name="theme-color" content="#090909">
+<title>MONDEO — TECH SPEC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#17191c;--muted:#8b9096;--line:#e8e9eb;--mono:"IBM Plex Mono",Courier,monospace;--sans:Inter,Arial,sans-serif}
+:root{color-scheme:dark;--bg:#090909;--panel:#101010;--ink:#f0f0ef;--dim:#858585;--line:#343434;--mono:"IBM Plex Mono",monospace;--sans:Inter,Arial,sans-serif}
 *{box-sizing:border-box}
-html{background:#fff}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 button,input{font:inherit}
-button{cursor:pointer}
-.page{width:min(100%,900px);margin:0 auto;padding:0 22px 70px}
-header{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:12px;font-weight:800;letter-spacing:.16em}
-.header-meta,.micro,.label,.category-meta,.date,.mono{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
-.viewer{height:clamp(250px,39vh,390px);width:100%;position:relative;overflow:hidden;border-bottom:1px solid var(--line);touch-action:pan-y}
-#car3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-#car3d:active{cursor:grabbing}
-#car3d canvas{display:block;width:100%;height:100%}
-.loading{position:absolute;inset:0;display:grid;place-items:center;font:10px var(--mono);letter-spacing:.12em;color:#a0a4a9}
-.model-caption{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;pointer-events:none}
-.total-row{display:flex;align-items:flex-end;justify-content:space-between;padding:19px 0 17px;border-bottom:1px solid var(--line)}
-.total-label{font:600 11px var(--mono);letter-spacing:.12em}
-.total-value{font-size:clamp(29px,7vw,42px);line-height:.9;font-weight:800;letter-spacing:-.07em}
-.section-head{display:flex;align-items:center;justify-content:space-between;padding:19px 0 8px}
-.section-title{font-size:11px;font-weight:800;letter-spacing:.12em}
-.add{border:0;background:none;padding:5px 0;color:var(--ink);font:500 10px var(--mono);letter-spacing:.06em}
-.add span{font-size:15px;vertical-align:-1px;margin-right:4px}
-.category-list{border-top:1px solid var(--line)}
-.category{border-bottom:1px solid var(--line)}
-.category-line{min-height:42px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 24px;align-items:center;gap:8px}
-.index{font:9px var(--mono);color:#a5a9ae}
-.cat-name{font-size:11px;font-weight:750;letter-spacing:.055em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat-sum{font:10px var(--mono);color:#555b62;white-space:nowrap}
-.cat-toggle{border:0;background:none;color:#9a9ea3;font-size:14px;padding:6px}
-.category-tools{display:flex;gap:12px;padding:0 0 8px 28px}
-.text-action{border:0;background:none;padding:0;color:#92979c;font:9px var(--mono);letter-spacing:.06em}
-.expenses{padding:0 0 9px 28px}
-.expense{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:8px;min-height:31px;border-top:1px solid #f1f2f3}
-.expense-name{font-size:10px;color:#50555b}
-.expense-date{font:9px var(--mono);color:#a0a4a9;margin-left:7px}
-.expense-amount{font:10px var(--mono);white-space:nowrap}
-.expense-edit{border:0;background:none;color:#a0a4a9;font-size:12px}
-.empty{padding:13px 0;color:#a0a4a9;font:9px var(--mono);letter-spacing:.04em}
-.modal-backdrop{position:fixed;inset:0;background:#0003;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:10}
-.modal-backdrop.open{display:flex}
-.modal{width:min(100%,420px);background:#fff;padding:20px;border:1px solid var(--line)}
-.modal h2{font-size:12px;font-weight:800;letter-spacing:.1em;margin:0 0 18px}
-.field{display:block;margin:12px 0}
-.field span{display:block;margin-bottom:6px;font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
-.field input{width:100%;border:0;border-bottom:1px solid #dfe1e3;padding:9px 0;border-radius:0;outline:none;font-size:13px;background:#fff;color:var(--ink)}
-.actions{display:flex;justify-content:flex-end;gap:18px;margin-top:22px}
-.actions button{border:0;background:none;font:10px var(--mono);letter-spacing:.07em;padding:7px 0}
-.actions .save{font-weight:600;color:var(--ink)}
-footer{padding-top:19px;color:#b1b4b8;font:8px var(--mono);letter-spacing:.12em}
-@media(min-width:700px){.page{padding-left:34px;padding-right:34px}.viewer{height:390px}.category-line{min-height:45px}.cat-name{font-size:12px}}
-@media(max-width:430px){.page{padding-left:17px;padding-right:17px}.viewer{height:34vh;min-height:230px}.total-row{padding-top:17px}.category-line{grid-template-columns:23px minmax(0,1fr) auto 20px;gap:6px}.cat-name{font-size:10px}.expenses,.category-tools{padding-left:23px}}
+button{color:inherit;cursor:pointer}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#252525 0%,#101010 34%,#080808 75%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{width:min(100%,760px);margin:0 auto;padding:20px 20px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 24px}
+.brand{font-size:11px;font-weight:800;letter-spacing:.18em}
+.top-right{font:9px var(--mono);letter-spacing:.1em;color:#888}
+.sheet{position:relative;background:linear-gradient(145deg,#111 0%,#090909 70%);border:1px solid #252525;box-shadow:0 28px 80px #0009;padding:27px clamp(18px,5vw,46px) 34px;min-height:70vh}
+.rule{height:1px;background:repeating-linear-gradient(90deg,#777 0 8px,transparent 8px 12px);opacity:.65;margin:15px 0}
+.rule.short{width:100%;margin:12px 0 19px}
+.doc-head{text-align:center;font:500 19px var(--mono);letter-spacing:.12em;margin:19px 0 4px}
+.vehicle{font:500 clamp(13px,3.2vw,19px)/1.5 var(--mono);letter-spacing:.025em;margin:21px 0 18px;text-transform:uppercase}
+.section{border-top:1px solid #333;padding:15px 0 13px}
+.section-head{display:flex;align-items:center;gap:12px;min-height:25px}
+.section-name{flex:1;text-align:left;border:0;background:none;padding:0;font:500 12px var(--mono);letter-spacing:.12em;color:#aaa;text-transform:uppercase}
+.section-controls{display:flex;align-items:center;gap:7px}
+.icon-btn{width:27px;height:27px;border:0;background:transparent;color:#777;font-size:17px;border-radius:50%}
+.icon-btn:active{background:#ffffff18}
+.rows{padding-top:7px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 27px;align-items:baseline;gap:9px;min-height:26px;font:400 clamp(11px,2.7vw,15px)/1.35 var(--mono);letter-spacing:.015em}
+.row-label{min-width:0;overflow-wrap:anywhere;color:#d4d4d4}
+.row-value{color:#f3f3f3;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere}
+.row-edit{align-self:center;border:0;background:none;color:#777;font-size:14px;padding:3px}
+.row.child{margin-left:18px;border-left:1px solid #353535;padding-left:10px;font-size:11px}
+.row.child .row-label{color:#929292}
+.row.child .row-value{color:#bdbdbd}
+.empty{font:10px var(--mono);color:#686868;padding:8px 0}
+.add-line{margin:8px 0 0 0;border:0;background:none;color:#858585;font:9px var(--mono);letter-spacing:.09em;padding:5px 0}
+.add-line b{font-size:14px;font-weight:400;margin-right:5px}
+.footer{margin-top:24px;display:flex;justify-content:space-between;color:#626262;font:8px var(--mono);letter-spacing:.12em}
+.glassbar{position:fixed;z-index:5;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #ffffff25;border-radius:24px;background:linear-gradient(145deg,#ffffff28,#ffffff0c);backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:0 10px 35px #0009,inset 0 1px 0 #ffffff35}
+.glass-btn{height:43px;min-width:45px;padding:0 17px;border:1px solid #ffffff17;border-radius:17px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:inset 0 1px 0 #ffffff25,0 3px 9px #0005;color:#f5f5f5;font-size:12px;font-weight:600;letter-spacing:.02em}
+.glass-btn.primary{background:linear-gradient(145deg,#f3f3f3,#a7a7a7);color:#111;border-color:#fff8}
+.glass-btn:active{transform:scale(.97)}
+.modal-bg{position:fixed;inset:0;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#0009;backdrop-filter:blur(8px)}
+.modal-bg.open{display:flex}
+.modal{width:min(100%,440px);padding:22px;border:1px solid #ffffff28;border-radius:25px;background:linear-gradient(145deg,#292929ed,#111111f2);backdrop-filter:blur(30px);box-shadow:0 20px 80px #000b}
+.modal h2{margin:0 0 19px;font-size:11px;letter-spacing:.15em}
+.field{display:block;margin:13px 0}
+.field span{display:block;margin-bottom:7px;color:#929292;font:9px var(--mono);letter-spacing:.1em}
+.field input{width:100%;border:0;border-bottom:1px solid #555;border-radius:0;background:transparent;color:white;padding:9px 0;outline:none;font:13px var(--mono)}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.modal-actions button{border:1px solid #ffffff24;border-radius:14px;background:#ffffff0e;padding:11px 16px;font-size:11px}
+.modal-actions .save{background:#eee;color:#111;border-color:#eee;font-weight:700}
+@media(min-width:650px){.app{padding-top:30px}.sheet{padding-top:36px}.row{min-height:29px}}
+@media(prefers-reduced-motion:no-preference){.section,.row,.glassbar{transition:all .2s ease}.glass-btn{transition:transform .15s ease,background .2s ease}}
 </style>
 </head>
 <body>
-<main class="page">
-<header><div class="brand">MONDEO / CLIPPER</div><div class="header-meta">PROJECT LOG&nbsp; №001</div></header>
-<section class="viewer" aria-label="3D Ford Mondeo viewer">
-<div id="car3d"><div class="loading" id="loading">ЗАГРУЗКА МОДЕЛИ</div></div>
-<div class="model-caption"><span class="micro">FORD / MK II</span><span class="micro">2.0 PETROL · WAGON</span></div>
-</section>
-<section class="total-row">
-<div><div class="label">TOTAL / ВСЕ ЗАТРАТЫ</div><div class="micro" style="margin-top:6px">PROJECT COST</div></div>
-<div class="total-value" id="total">0 BYN</div>
-</section>
-<section>
-<div class="section-head"><div class="section-title">КАТЕГОРИИ</div><button class="add" id="addCategory"><span>＋</span> ДОБАВИТЬ</button></div>
-<div class="category-list" id="categories"></div>
-</section>
-<footer>MONDEO CLIPPER · PERSONAL GARAGE RECORD</footer>
+<main class="app">
+<header class="top"><div class="brand">MONDEO / CLIPPER</div><div class="top-right">PERSONAL TECH FILE&nbsp; · &nbsp;001</div></header>
+<article class="sheet">
+<div class="rule"></div>
+<div class="doc-head">TECH SPEC</div>
+<div class="rule"></div>
+<div class="vehicle" id="vehicleTitle">FORD MONDEO II TURNIER [Clipper]<br>BNP / 1997 / ZETEC SILVERTOP</div>
+<div class="rule"></div>
+<div id="sections"></div>
+<div class="footer"><span>MONDEO MK II · GARAGE FILE</span><span id="saved">LOCAL DATA</span></div>
+</article>
 </main>
-<div class="modal-backdrop" id="modalBackdrop">
-<div class="modal">
-<h2 id="modalTitle">НОВАЯ ЗАПИСЬ</h2>
-<div id="modalFields"></div>
-<div class="actions"><button id="cancel">ОТМЕНА</button><button class="save" id="save">СОХРАНИТЬ ↗</button></div>
-</div>
-</div>
+<nav class="glassbar" aria-label="Действия">
+<button class="glass-btn" id="editTitle">EDIT INFO</button>
+<button class="glass-btn primary" id="addSection">＋ SECTION</button>
+<button class="glass-btn" id="reset">RESET</button>
+</nav>
+<div class="modal-bg" id="modalBg"><section class="modal"><h2 id="modalTitle">EDIT ENTRY</h2><div id="fields"></div><div class="modal-actions"><button id="cancel">CANCEL</button><button class="save" id="save">SAVE</button></div></section></div>
 <script>
-const KEY='mondeo-garage-minimal-v1';
-const seed=['ПОКУПКА','ДВИГАТЕЛЬ','ПОДВЕСКА','КОЛЁСА И ШИНЫ','ТОРМОЗА','КУЗОВ','ЭКСТЕРЬЕР','САЛОН','ДРУГОЕ'];
-let data=readData(),expanded=null,action=null;
-function readData(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.categories))return d}catch(e){}return{currency:'BYN',categories:seed.map((name,i)=>({id:'c'+i,name,expenses:[]}))}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
-function fmt(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Number(n)||0)}
-function sum(c){return c.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
-function total(){return data.categories.reduce((s,c)=>s+sum(c),0)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const STORE='mondeo-tech-file-v2';
+const initial={
+ title:'FORD MONDEO II TURNIER [Clipper]|BNP / 1997 / ZETEC SILVERTOP',
+ sections:[
+  {id:'s1',name:'COLOR',open:true,items:[{id:'a1',label:'COLOR',value:'MOONDUST SILVER'},{id:'a2',label:'PAINT CODE',value:'2431C (61)'}]},
+  {id:'s2',name:'ENGINE',open:true,items:[{id:'a3',label:'ENGINE',value:'2.0 ZETEC-E 16V'},{id:'a4',label:'CODE',value:'NGA (HYD. LIFT)'},{id:'a5',label:'POWER',value:'131 HP / 96 KW'},{id:'a6',label:'TORQUE',value:'176 NM @ 3700'},{id:'a7',label:'TIMING',value:'BELT (60K KM)'},{id:'a8',label:'FUEL',value:'PETROL (RON 95)'}]},
+  {id:'s3',name:'DRIVETRAIN',open:true,items:[{id:'a9',label:'DRIVE',value:'FWD'},{id:'a10',label:'GEARBOX',value:'5MT (MTX75)'}]},
+  {id:'s4',name:'CAPACITIES',open:true,items:[{id:'a11',label:'ENGINE OIL',value:'4.25 L (5W-30)'},{id:'a12',label:'GEARBOX OIL',value:'2.6 L (75W-90)'},{id:'a13',label:'COOLANT',value:'6.6 L'},{id:'a14',label:'FUEL TANK',value:'61.5 L'},{id:'a15',label:'SPARK PLUGS',value:'1.3 MM PLATINUM'}]},
+  {id:'s5',name:'WEIGHT & WHEELS',open:true,items:[{id:'a16',label:'WEIGHT',value:'1320 / 1950 KG'},{id:'a17',label:'WHEELS',value:'4×108 / CB 63.3'},{id:'a18',label:'TIRES',value:'—'}]}
+ ]
+};
+let data=load(),editAction=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&Array.isArray(x.sections))return x}catch(e){}return structuredClone(initial)}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));document.getElementById('saved').textContent='SAVED · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
- document.getElementById('total').textContent=fmt(total())+' '+data.currency;
- document.getElementById('categories').innerHTML=data.categories.map((c,i)=>{
-  const open=expanded===c.id;
-  const rows=c.expenses.map(e=>'<div class="expense"><div><span class="expense-name">'+esc(e.name)+'</span><span class="expense-date">'+esc(e.date||'')+'</span></div><span class="expense-amount">'+fmt(e.amount)+' '+data.currency+'</span><button class="expense-edit" data-edit-expense="'+c.id+'|'+e.id+'" aria-label="Изменить расход">·</button></div>').join('');
-  return '<article class="category"><div class="category-line"><span class="index">'+String(i+1).padStart(2,'0')+'</span><button class="add cat-name" data-expand="'+c.id+'" style="text-align:left">'+esc(c.name)+'</button><span class="cat-sum">'+fmt(sum(c))+' '+data.currency+'</span><button class="cat-toggle" data-expand="'+c.id+'">'+(open?'−':'+')+'</button></div>'+(open?'<div class="category-tools"><button class="text-action" data-add-expense="'+c.id+'">＋ РАСХОД</button><button class="text-action" data-edit-category="'+c.id+'">ИЗМЕНИТЬ</button><button class="text-action" data-delete-category="'+c.id+'">УДАЛИТЬ</button></div><div class="expenses">'+(rows||'<div class="empty">ПОКА НЕТ ЗАПИСЕЙ</div>')+'</div>':'')+'</article>'
- }).join('');
+ document.getElementById('vehicleTitle').innerHTML=safe(data.title).replace('|','<br>');
+ document.getElementById('sections').innerHTML=data.sections.map((s,i)=>'<section class="section"><div class="section-head"><button class="section-name" data-toggle="'+s.id+'">'+String(i+1).padStart(2,'0')+' / '+safe(s.name)+'</button><div class="section-controls"><button class="icon-btn" title="Добавить строку" data-add="'+s.id+'">＋</button><button class="icon-btn" title="Изменить раздел" data-edit-section="'+s.id+'">···</button><button class="icon-btn" title="Свернуть" data-toggle="'+s.id+'">'+(s.open?'−':'+')+'</button></div></div>'+(s.open?'<div class="rows">'+(s.items.length?s.items.map(itemHTML).join(''):'<div class="empty">NO ENTRIES</div>')+'</div>':'')+'</section>').join('');
 }
-function openModal(title,fields,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('modalFields').innerHTML=fields;action=fn;document.getElementById('modalBackdrop').classList.add('open')}
-function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');action=null}
-function field(label,id,value,placeholder,type='text'){return '<label class="field"><span>'+label+'</span><input id="'+id+'" type="'+type+'" value="'+esc(value||'')+'" placeholder="'+esc(placeholder||'')+'" '+(type==='number'?'min="0" step="0.01"':'')+'></label>'}
-function categoryModal(c){openModal(c?'ИЗМЕНИТЬ КАТЕГОРИЮ':'НОВАЯ КАТЕГОРИЯ',field('НАЗВАНИЕ','fName',c?.name,'например, ВЫХЛОП'),()=>{const name=document.getElementById('fName').value.trim();if(!name)return;if(c)c.name=name.toUpperCase();else data.categories.push({id:crypto.randomUUID(),name:name.toUpperCase(),expenses:[]});persist();closeModal();render()})}
-function expenseModal(c,e){openModal(e?'ИЗМЕНИТЬ РАСХОД':'НОВЫЙ РАСХОД',field('ОПИСАНИЕ','fName',e?.name,'например, масло')+field('СУММА · '+data.currency,'fAmount',e?.amount,'0.00','number')+field('ДАТА','fDate',e?.date||new Date().toISOString().slice(0,10),'','date'),()=>{const name=document.getElementById('fName').value.trim(),amount=Number(document.getElementById('fAmount').value),date=document.getElementById('fDate').value;if(!name||!Number.isFinite(amount)||amount<0)return;if(e){e.name=name;e.amount=amount;e.date=date}else c.expenses.push({id:crypto.randomUUID(),name,amount,date});persist();closeModal();render()})}
-document.getElementById('addCategory').onclick=()=>categoryModal(null);
-document.getElementById('cancel').onclick=closeModal;
-document.getElementById('save').onclick=()=>action&&action();
-document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
-document.getElementById('categories').addEventListener('click',e=>{
+function itemHTML(x){return '<div class="row"><span class="row-label">'+safe(x.label)+'</span><span class="row-value">'+safe(x.value)+'</span><button class="row-edit" data-edit-item="'+x.id+'" aria-label="Edit">···</button></div>'+(x.children||[]).map(c=>'<div class="row child"><span class="row-label">'+safe(c.label)+'</span><span class="row-value">'+safe(c.value)+'</span><button class="row-edit" data-edit-item="'+c.id+'">···</button></div>').join('')}
+function modal(title,html,fn){document.getElementById('modalTitle').textContent=title;document.getElementById('fields').innerHTML=html;editAction=fn;document.getElementById('modalBg').classList.add('open');setTimeout(()=>document.querySelector('#fields input')?.focus(),80)}
+function close(){document.getElementById('modalBg').classList.remove('open');editAction=null}
+function input(label,key,value,placeholder){return '<label class="field"><span>'+label+'</span><input id="'+key+'" value="'+safe(value||'')+'" placeholder="'+safe(placeholder||'')+'"></label>'}
+function editTitle(){const parts=data.title.split('|');modal('VEHICLE INFO',input('MODEL / BODY','v1',parts[0])+input('YEAR / ENGINE','v2',parts[1]),()=>{data.title=document.getElementById('v1').value+'|'+document.getElementById('v2').value;save();close();render()})}
+function editSection(s){modal(s?'EDIT SECTION':'NEW SECTION',input('SECTION NAME','name',s?.name,'e.g. SUSPENSION'),()=>{const v=document.getElementById('name').value.trim();if(!v)return;if(s)s.name=v.toUpperCase();else data.sections.push({id:id(),name:v.toUpperCase(),open:true,items:[]});save();close();render()})}
+function editItem(section,item){modal(item?'EDIT ENTRY':'NEW ENTRY',input('LABEL','label',item?.label,'e.g. ENGINE')+input('VALUE','value',item?.value,'e.g. 2.0 PETROL')+(item?'<label class="field"><span>SUB-ITEM / NOTE (OPTIONAL)</span><input id="child" placeholder="Add a nested note"></label>':''),()=>{const label=document.getElementById('label').value.trim(),value=document.getElementById('value').value.trim();if(!label)return;if(item){item.label=label.toUpperCase();item.value=value;const note=document.getElementById('child')?.value.trim();if(note){item.children=item.children||[];item.children.push({id:id(),label:'NOTE',value:note})}}else section.items.push({id:id(),label:label.toUpperCase(),value});save();close();render()})}
+document.getElementById('sections').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.expand){expanded=expanded===b.dataset.expand?null:b.dataset.expand;render();return}
- if(b.dataset.addExpense){const c=data.categories.find(x=>x.id===b.dataset.addExpense);expenseModal(c);return}
- if(b.dataset.editCategory){const c=data.categories.find(x=>x.id===b.dataset.editCategory);categoryModal(c);return}
- if(b.dataset.deleteCategory){const c=data.categories.find(x=>x.id===b.dataset.deleteCategory);if(c&&confirm('Удалить категорию и все её записи?')){data.categories=data.categories.filter(x=>x.id!==c.id);expanded=null;persist();render()}return}
- if(b.dataset.editExpense){const [cid,eid]=b.dataset.editExpense.split('|'),c=data.categories.find(x=>x.id===cid),ex=c?.expenses.find(x=>x.id===eid);if(ex)expenseModal(c,ex)}
+ if(b.dataset.toggle){const s=data.sections.find(x=>x.id===b.dataset.toggle);s.open=!s.open;save();render();return}
+ if(b.dataset.add){const s=data.sections.find(x=>x.id===b.dataset.add);editItem(s);return}
+ if(b.dataset.editSection){const s=data.sections.find(x=>x.id===b.dataset.editSection);modal('SECTION SETTINGS',input('SECTION NAME','name',s.name)+ '<div class="field"><span>REMOVE SECTION</span><button id="deleteSection" style="border:1px solid #555;background:transparent;border-radius:12px;padding:9px 12px">DELETE SECTION</button></div>',()=>{s.name=document.getElementById('name').value.trim().toUpperCase()||s.name;save();close();render()});document.getElementById('deleteSection').onclick=()=>{if(confirm('Delete this section and its entries?')){data.sections=data.sections.filter(x=>x.id!==s.id);save();close();render()}};return}
+ if(b.dataset.editItem){for(const s of data.sections){const item=s.items.find(x=>x.id===b.dataset.editItem);if(item){modal('ENTRY SETTINGS',input('LABEL','label',item.label)+input('VALUE','value',item.value)+'<div class="field"><span>REMOVE ENTRY</span><button id="deleteItem" style="border:1px solid #555;background:transparent;border-radius:12px;padding:9px 12px">DELETE ENTRY</button></div>',()=>{item.label=document.getElementById('label').value.trim().toUpperCase()||item.label;item.value=document.getElementById('value').value;save();close();render()});document.getElementById('deleteItem').onclick=()=>{s.items=s.items.filter(x=>x.id!==item.id);save();close();render()};return}}}
 });
+document.getElementById('editTitle').onclick=editTitle;
+document.getElementById('addSection').onclick=()=>editSection(null);
+document.getElementById('reset').onclick=()=>{if(confirm('Restore the original technical info? Your edits will be replaced.')){data=structuredClone(initial);save();render()}};
+document.getElementById('cancel').onclick=close;
+document.getElementById('save').onclick=()=>editAction&&editAction();
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')close()});
 render();
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-const host=document.getElementById('car3d');
-if(host){
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(34,1,.01,100);
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.12;
- host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xffffff,0x737982,2.0));
- const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(4,7,5);scene.add(key);
- const fill=new THREE.DirectionalLight(0xdfe8f2,1.25);fill.position.set(-5,3,-4);scene.add(fill);
- const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(0,4,-6);scene.add(rim);
- const root=new THREE.Group();scene.add(root);
- let dragging=false,lastX=0,lastY=0,rotY=-.5,rotX=0,fitDistance=6,zoom=1;
- const loading=document.getElementById('loading');
- const loader=new GLTFLoader();
- loader.load('./assets/3d-model/mondeo-clipper.glb',g=>{
-  const model=g.scene;
-  const bounds=new THREE.Box3().setFromObject(model);
-  const size=bounds.getSize(new THREE.Vector3());
-  const center=bounds.getCenter(new THREE.Vector3());
-  model.position.sub(center);
-  model.scale.setScalar(3.7/Math.max(size.x,size.y,size.z));
-  model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
-  root.add(model);
-  const sphere=new THREE.Box3().setFromObject(root).getBoundingSphere(new THREE.Sphere());
-  fitDistance=Math.max(sphere.radius*2.8,.5);
-  camera.position.set(0,sphere.radius*.5,fitDistance);
-  camera.lookAt(0,0,0);
-  loading?.remove();
-  resize();
- },undefined,error=>{
-  console.error('Mondeo GLB load failed:',error);
-  if(loading)loading.textContent='МОДЕЛЬ НЕ ЗАГРУЗИЛАСЬ';
- });
- function resize(){const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);resize();
- host.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});
- host.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.009;rotX=Math.max(-.35,Math.min(.35,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY});
- const stop=()=>dragging=false;host.addEventListener('pointerup',stop);host.addEventListener('pointercancel',stop);
- host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.75,Math.min(1.4,zoom+e.deltaY*.001))},{passive:false});
- function animate(){requestAnimationFrame(animate);if(!dragging)rotY+=.006;root.rotation.set(rotX,rotY,0);camera.position.z=fitDistance/zoom;camera.lookAt(0,0,0);renderer.render(scene,camera)}
- animate();
-}
 </script>
 </body>
 </html>
