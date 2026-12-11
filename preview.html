@@ -5,37 +5,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080808;--fg:#f2f2f0;--muted:#96969b;--mono:"IBM Plex Mono",monospace;--sans:Manrope,Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#292929 0%,#121212 36%,#080808 75%);color:var(--fg);font-family:var(--sans)}
-.shell{padding:88px clamp(18px,4vw,48px) 80px}
-header{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top));left:clamp(12px,2.4vw,30px);right:clamp(12px,2.4vw,30px);height:54px;padding:0 17px;display:flex;align-items:center;border:1px solid #ffffff38;border-radius:19px;background:linear-gradient(145deg,#ffffff20,#ffffff08 55%,#ffffff12);backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%);box-shadow:0 12px 35px #0008,inset 0 1px 0 #ffffff55}
+:root{color-scheme:dark;--bg:#080808;--fg:#f2f2f0;--muted:#a1a1a6;--mono:"IBM Plex Mono",monospace;--sans:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#090909;color:var(--fg);font-family:var(--sans)}
+.shell{max-width:1040px;margin:0 auto;padding:88px clamp(18px,4vw,48px) 80px}
+header{position:fixed;z-index:5;top:calc(10px + env(safe-area-inset-top));left:clamp(12px,2.4vw,30px);right:clamp(12px,2.4vw,30px);height:54px;padding:0 17px;display:flex;align-items:center;background:#090909}
 .brand-logo{width:84px;height:26px;object-fit:contain;object-position:left center}
-.tabs{display:flex;align-items:flex-end;gap:8px;position:relative;margin-top:15px}
-.tab{position:relative;z-index:2;appearance:none;border:1px solid transparent;background:transparent;color:#929297;padding:12px 17px 13px;border-radius:18px 18px 0 0;font:500 10px var(--mono);letter-spacing:.09em;cursor:pointer;white-space:nowrap;transition:color .28s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
-.tab:active{transform:scale(.97)}
-.tab:focus-visible{outline:2px solid #ffffff88;outline-offset:3px}
-.tab:not(.active):hover{color:#e8e8e8}
-.tab.active{color:#fff;border-color:#ffffff38;border-bottom-color:transparent;background:linear-gradient(145deg,#ffffff27,#ffffff0d 65%,#ffffff16);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px 0 #ffffff55,0 5px 18px #0003}
-.panel{position:relative;margin-top:-1px;min-height:210px;padding:25px 26px 30px;border:1px solid #ffffff40;border-radius:0 22px 22px 22px;background:linear-gradient(145deg,#ffffff25 0%,#ffffff0d 46%,#ffffff12 100%);backdrop-filter:blur(34px) saturate(200%) contrast(1.08);-webkit-backdrop-filter:blur(34px) saturate(200%) contrast(1.08);box-shadow:0 18px 55px #0008,inset 0 1px 0 #ffffff48}
-.panel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,#ffffff13,transparent 34%,#ffffff08 70%,transparent)}
-.panel-content{position:relative;z-index:1;animation:panel-in .42s cubic-bezier(.2,.75,.25,1) both}
-@keyframes panel-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.panel h1{margin:0;font-size:clamp(21px,4vw,28px);font-weight:600;letter-spacing:-.055em}
-.panel .micro{margin-top:9px;color:#aaa;font:10px/1.7 var(--mono);letter-spacing:.035em}
-@media(max-width:600px){.shell{padding:82px 14px 60px}.tabs{gap:4px}.tab{padding:11px 13px;font-size:9px}.panel{padding:22px 19px 26px;min-height:190px;border-radius:0 19px 19px 19px}}
+.tabs{display:flex;align-items:center;gap:7px;margin:14px 0 34px}
+.tab{appearance:none;border:0;background:transparent;color:#929297;padding:9px 13px;border-radius:7px;font:500 10px var(--mono);letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.tab.active{background:#292929;color:#fff}
+.tab:focus-visible{outline:1px solid #aaa;outline-offset:3px}
+.content{max-width:760px;animation:appear .22s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:25px;line-height:1.25;letter-spacing:-.045em;font-weight:600;margin:0 0 22px}
+h2{font-size:15px;line-height:1.4;font-weight:600;margin:27px 0 11px;letter-spacing:-.02em}
+p{font-size:14px;line-height:1.75;color:#d0d0d2;margin:0 0 12px}
+.specs{margin:10px 0 0;padding:0;list-style:none}
+.specs li{display:flex;justify-content:space-between;gap:24px;padding:10px 0;border-bottom:1px solid #242424;font-size:13px;line-height:1.45}
+.specs span:first-child{color:#a5a5aa}
+.specs span:last-child{text-align:right;color:#f1f1f1}
+.note{color:#8d8d93;font-size:12px;line-height:1.6;margin-top:18px}
+@media(max-width:600px){.shell{padding:80px 17px 60px}.tabs{gap:3px;margin:12px 0 29px}.tab{padding:9px 11px;font-size:9px}h1{font-size:23px}.specs li{font-size:12px}}
 </style></head><body>
 <div class="shell">
 <header><div class="brand"><img class="brand-logo" alt="MONDEO" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc5IDM2NiI+PHBhdGggZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIwLDI1MiBMMjQsMjU4IEwzMywyNjEgTDQ2LDI2MCBMNTcsMjU0IEwxMzcsMTcxIEwxNjgsMTQ3IEwxODgsMTM4IEwxOTYsMTQyIEwxOTYsMTU1IEwxNzcsMjE2IEwxODEsMjIyIEwxOTMsMjIyIEwyMDIsMjE4IEwyNjYsMTUzIEwyOTcsMTMxIEwzMDAsMTM1IEwyOTgsMTU0IEwyNjksMjQxIEwyNjksMjUwIEwyNzMsMjU0IEwyODUsMjUyIEwzMDcsMjMyIEwzMjAsMjI4IEwzMzEsMjQ2IEwzNDEsMjU0IEwzNjMsMjYyIEwzODMsMjY0IEw0MjgsMjU4IEw0NTEsMjQ4IEw0NjUsMjM4IEw0NzksMjIxIEw0ODUsMjA3IEw0ODcsMTkwIEw0ODIsMTc3IEw0OTcsMTg1IEw1MDcsMTk4IEw1MDcsMjIxIEw0OTMsMjQ0IEw0OTgsMjUyIEw1MDksMjUyIEw1MTcsMjQ4IEw1NjUsMTkzIEw1OTIsMTc1IEw2MDAsMTc0IEw2MDMsMTc2IEw2MDMsMTkzIEw1ODUsMjQyIEw1ODUsMjQ5IEw1ODksMjUyIEw2MDAsMjUyIEw2MjEsMjQwIEw2MzIsMjQwIEw2NDMsMjUyIEw2NTgsMjU5IEw2OTcsMjYxIEw3MzIsMjUyIEw3NjMsMjM0IEw3NzMsMjM0IEw3NzgsMjQyIEw3OTUsMjUyIEw4MzAsMjQ5IEw4NDIsMjU2IEw4NjAsMjYwIEw5MTUsMjYxIEw5NzQsMjUwIEw5ODUsMjU5IEwxMDA4LDI2NSBMMTAzNCwyNjUgTDEwNjQsMjYwIEwxMTA2LDI0NCBMMTEzMywyMjYgTDExNDUsMjE0IEwxMTU1LDE5OCBMMTE1OCwxODIgTDExNTMsMTY4IEwxMTM5LDE1OSBMMTEyMSwxNTUgTDEwODgsMTU2IEwxMDQ4LDE2NyBMMTAxMSwxODUgTDk3NiwyMTUgTDk2OCwyMzIgTDkxMiwyNDAgTDg2NywyMzcgTDg2NiwyMzQgTDkyMiwyMjIgTDk2MywyMDYgTDk3NywxOTcgTDk4OCwxODMgTDk5MCwxNjUgTDk4MCwxNTMgTDk0MiwxNDQgTDkxNCwxNDYgTDg2NywxNjEgTDg0MywxNzcgTDgyMywyMDMgTDgxOSwyMTQgTDgxOSwyMjcgTDgwMywyMzEgTDc5MywyMjUgTDc5MSwyMDggTDgyOSwxMTEgTDgyNywxMDYgTDgyMCwxMDIgTDgwNiwxMDIgTDc5OSwxMDcgTDc4NiwxNTAgTDc4MiwxNTQgTDc0NCwxNTIgTDcwNCwxNjMgTDY3NiwxNzkgTDYzNywyMTUgTDYyMSwyMjIgTDYyMCwyMTggTDYyNiwyMDMgTDYzMiwxNTYgTDYyMywxNDQgTDYwMSwxNDYgTDU0MCwxODUgTDUzMCwxODUgTDUwMiwxNjQgTDQ3NiwxNTMgTDQ1MywxNDkgTDQxNSwxNTIgTDM4NiwxNjEgTDM2NiwxNzEgTDMyNSwyMDcgTDMwOSwyMTIgTDMyOSwxMjkgTDMzMCwxMTMgTDMyNiwxMDEgTDMyMSw5NyBMMzE1LDk3IEwyOTMsMTA2IEwyNjEsMTMwIEwyMTksMTcxIEwyMTcsMTY5IEwyMjcsMTQxIEwyMzEsMTEzIEwyMjgsMTA2IEwyMTQsMTAxIEwxNjcsMTIzIEwxMDcsMTYzIEw0MSwyMjMgTDI1LDI0MVpNMTEzMCwxODQgTDExMzAsMTkyIEwxMTI0LDIwMyBMMTEwOCwyMTcgTDEwODksMjI4IEwxMDM2LDI0NCBMMTAxMiwyNDIgTDEwMDMsMjM1IEwxMDAzLDIyNiBMMTAxMywyMTIgTDEwNTQsMTg3IEwxMDk3LDE3NSBMMTEyMSwxNzdaTTc3NiwxNzQgTDc2NCwyMDIgTDczOSwyMjMgTDcxMCwyMzYgTDY5MiwyNDAgTDY3NiwyNDAgTDY2NSwyMzQgTDY2NSwyMjMgTDY2OSwyMTUgTDY3OSwyMDQgTDcwMCwxODkgTDcyMiwxNzkgTDc0NSwxNzNaTTQ2MSwxODkgTDQ2MywyMDIgTDQ1NiwyMTYgTDQ0OSwyMjQgTDQyOCwyMzYgTDQwOCwyNDIgTDM3NCwyNDMgTDM2MiwyNDAgTDM1MSwyMjkgTDM1MSwyMTkgTDM1NywyMDggTDM3MiwxOTMgTDM5NywxNzkgTDQyMywxNzMgTDQzOCwxNzMgTDQ1MywxNzlaTTk2NCwxNzQgTDk2MywxODAgTDk1NywxODUgTDkzMiwxOTcgTDg4MiwyMTEgTDg1MCwyMTUgTDg1MiwyMDYgTDg2MCwxOTQgTDg3MywxODMgTDg5MiwxNzMgTDkxNCwxNjcgTDk1MCwxNjdaIi8+PC9zdmc+"></div></header>
 <nav class="tabs" aria-label="Разделы">
-<button class="tab active" data-key="info">INFO</button>
-<button class="tab" data-key="expenses">EXPENSES</button>
-<button class="tab" data-key="notes">NOTES</button>
+<button class="tab active" data-key="info" aria-selected="true">INFO</button>
+<button class="tab" data-key="expenses" aria-selected="false">EXPENSES</button>
+<button class="tab" data-key="notes" aria-selected="false">NOTES</button>
 </nav>
-<section class="panel"><div class="panel-content"><h1 id="panelTitle">Техническая сводка</h1><div class="micro" id="panelHint">MONDEO / INFO</div></div></section>
+<main id="pageContent" class="content">
+<h1>Техническая сводка</h1>
+<p><strong>Ford Mondeo II Clipper</strong> — техническая карточка автомобиля.</p>
+<h2>Основное</h2>
+<ul class="specs">
+<li><span>Модель</span><span>Mondeo II Clipper</span></li>
+<li><span>Кузов</span><span>Универсал</span></li>
+<li><span>Двигатель</span><span>2.0 л</span></li>
+<li><span>Код двигателя</span><span>—</span></li>
+<li><span>Год выпуска</span><span>—</span></li>
+<li><span>VIN</span><span>—</span></li>
+</ul>
+<p class="note">Характеристики можно будет дополнять по мере уточнения данных автомобиля.</p>
+</main>
 </div>
 <script>
-const labels={info:['Техническая сводка','MONDEO / INFO'],expenses:['Расходы','MONDEO / EXPENSES'],notes:['Заметки','MONDEO / NOTES']};
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;document.querySelectorAll('.tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});const [title,hint]=labels[b.dataset.key];const content=document.querySelector('.panel-content');content.style.animation='none';void content.offsetWidth;content.style.animation='';document.querySelector('#panelTitle').textContent=title;document.querySelector('#panelHint').textContent=hint;});
-document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x.classList.contains('active'))));
+const pages={
+info:`<h1>Техническая сводка</h1><p><strong>Ford Mondeo II Clipper</strong> — техническая карточка автомобиля.</p><h2>Основное</h2><ul class="specs"><li><span>Модель</span><span>Mondeo II Clipper</span></li><li><span>Кузов</span><span>Универсал</span></li><li><span>Двигатель</span><span>2.0 л</span></li><li><span>Код двигателя</span><span>—</span></li><li><span>Год выпуска</span><span>—</span></li><li><span>VIN</span><span>—</span></li></ul><p class="note">Характеристики можно будет дополнять по мере уточнения данных автомобиля.</p>`,
+expenses:`<h1>Расходы</h1><p>Здесь будет журнал затрат на автомобиль: запчасти, обслуживание, ремонт и другие покупки.</p>`,
+notes:`<h1>Технические заметки</h1><p>Идеи, исследования, детали для поиска и планы по доработкам автомобиля.</p>`
+};
+document.querySelector('.tabs').addEventListener('click',e=>{
+ const b=e.target.closest('[data-key]');if(!b)return;
+ document.querySelectorAll('.tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});
+ const content=document.querySelector('#pageContent');content.innerHTML=pages[b.dataset.key];content.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+});
 </script></body></html>
