@@ -19,7 +19,7 @@ header{position:fixed;z-index:5;top:0;left:0;right:0;height:calc(82px + env(safe
 .tab:focus-visible{outline:1px solid #aaa;outline-offset:3px}
 .content{max-width:760px;animation:appear .22s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:25px;line-height:1.25;letter-spacing:-.045em;font-weight:600;margin:0 0 22px}
+.eyebrow{font:500 9px var(--mono);letter-spacing:.16em;color:#85858b;margin:0 0 12px}.lead{font:11px var(--mono);letter-spacing:.08em;color:#a1a1a6;margin:-12px 0 30px}.lead span{color:#555}.spec-group{margin:28px 0 0}.group-title{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1px solid #3a3a3a;font:500 10px var(--mono);letter-spacing:.12em;color:#d7d7d7}.group-title span{color:#666}.specs{margin-top:0}.specs li{border-bottom:1px solid #1f1f1f;padding:9px 0}.specs span:first-child{font:10px var(--mono);letter-spacing:.025em;color:#89898f}.specs span:last-child{font-size:12px;color:#ededeb}h1{font-size:25px;line-height:1.25;letter-spacing:-.045em;font-weight:600;margin:0 0 22px}
 h2{font-size:15px;line-height:1.4;font-weight:600;margin:27px 0 11px;letter-spacing:-.02em}
 p{font-size:14px;line-height:1.75;color:#d0d0d2;margin:0 0 12px}
 .specs{margin:10px 0 0;padding:0;list-style:none}
@@ -27,31 +27,127 @@ p{font-size:14px;line-height:1.75;color:#d0d0d2;margin:0 0 12px}
 .specs span:first-child{color:#a5a5aa}
 .specs span:last-child{text-align:right;color:#f1f1f1}
 .note{color:#8d8d93;font-size:12px;line-height:1.6;margin-top:18px}
-@media(max-width:600px){.shell{padding:calc(86px + env(safe-area-inset-top)) 17px 60px}.brand-logo{width:98px;height:31px}.tabs{gap:2px}.tab{padding:10px 11px;font-size:9px}h1{font-size:23px}.specs li{font-size:12px}}
+@media(max-width:600px){header{gap:8px}.shell{padding:calc(86px + env(safe-area-inset-top)) 17px 60px}.brand-logo{width:98px;height:31px}.tabs{gap:2px}.tab{padding:10px 11px;font-size:9px}h1{font-size:23px}.specs li{font-size:12px}}
 </style></head><body>
 <div class="shell">
-<header><div class="brand"><img class="brand-logo" alt="MONDEO" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc5IDM2NiI+PHBhdGggZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIwLDI1MiBMMjQsMjU4IEwzMywyNjEgTDQ2LDI2MCBMNTcsMjU0IEwxMzcsMTcxIEwxNjgsMTQ3IEwxODgsMTM4IEwxOTYsMTQyIEwxOTYsMTU1IEwxNzcsMjE2IEwxODEsMjIyIEwxOTMsMjIyIEwyMDIsMjE4IEwyNjYsMTUzIEwyOTcsMTMxIEwzMDAsMTM1IEwyOTgsMTU0IEwyNjksMjQxIEwyNjksMjUwIEwyNzMsMjU0IEwyODUsMjUyIEwzMDcsMjMyIEwzMjAsMjI4IEwzMzEsMjQ2IEwzNDEsMjU0IEwzNjMsMjYyIEwzODMsMjY0IEw0MjgsMjU4IEw0NTEsMjQ4IEw0NjUsMjM4IEw0NzksMjIxIEw0ODUsMjA3IEw0ODcsMTkwIEw0ODIsMTc3IEw0OTcsMTg1IEw1MDcsMTk4IEw1MDcsMjIxIEw0OTMsMjQ0IEw0OTgsMjUyIEw1MDksMjUyIEw1MTcsMjQ4IEw1NjUsMTkzIEw1OTIsMTc1IEw2MDAsMTc0IEw2MDMsMTc2IEw2MDMsMTkzIEw1ODUsMjQyIEw1ODUsMjQ5IEw1ODksMjUyIEw2MDAsMjUyIEw2MjEsMjQwIEw2MzIsMjQwIEw2NDMsMjUyIEw2NTgsMjU5IEw2OTcsMjYxIEw3MzIsMjUyIEw3NjMsMjM0IEw3NzMsMjM0IEw3NzgsMjQyIEw3OTUsMjUyIEw4MzAsMjQ5IEw4NDIsMjU2IEw4NjAsMjYwIEw5MTUsMjYxIEw5NzQsMjUwIEw5ODUsMjU5IEwxMDA4LDI2NSBMMTAzNCwyNjUgTDEwNjQsMjYwIEwxMTA2LDI0NCBMMTEzMywyMjYgTDExNDUsMjE0IEwxMTU1LDE5OCBMMTE1OCwxODIgTDExNTMsMTY4IEwxMTM5LDE1OSBMMTEyMSwxNTUgTDEwODgsMTU2IEwxMDQ4LDE2NyBMMTAxMSwxODUgTDk3NiwyMTUgTDk2OCwyMzIgTDkxMiwyNDAgTDg2NywyMzcgTDg2NiwyMzQgTDkyMiwyMjIgTDk2MywyMDYgTDk3NywxOTcgTDk4OCwxODMgTDk5MCwxNjUgTDk4MCwxNTMgTDk0MiwxNDQgTDkxNCwxNDYgTDg2NywxNjEgTDg0MywxNzcgTDgyMywyMDMgTDgxOSwyMTQgTDgxOSwyMjcgTDgwMywyMzEgTDc5MywyMjUgTDc5MSwyMDggTDgyOSwxMTEgTDgyNywxMDYgTDgyMCwxMDIgTDgwNiwxMDIgTDc5OSwxMDcgTDc4NiwxNTAgTDc4MiwxNTQgTDc0NCwxNTIgTDcwNCwxNjMgTDY3NiwxNzkgTDYzNywyMTUgTDYyMSwyMjIgTDYyMCwyMTggTDYyNiwyMDMgTDYzMiwxNTYgTDYyMywxNDQgTDYwMSwxNDYgTDU0MCwxODUgTDUzMCwxODUgTDUwMiwxNjQgTDQ3NiwxNTMgTDQ1MywxNDkgTDQxNSwxNTIgTDM4NiwxNjEgTDM2NiwxNzEgTDMyNSwyMDcgTDMwOSwyMTIgTDMyOSwxMjkgTDMzMCwxMTMgTDMyNiwxMDEgTDMyMSw5NyBMMzE1LDk3IEwyOTMsMTA2IEwyNjEsMTMwIEwyMTksMTcxIEwyMTcsMTY5IEwyMjcsMTQxIEwyMzEsMTEzIEwyMjgsMTA2IEwyMTQsMTAxIEwxNjcsMTIzIEwxMDcsMTYzIEw0MSwyMjMgTDI1LDI0MVpNMTEzMCwxODQgTDExMzAsMTkyIEwxMTI0LDIwMyBMMTEwOCwyMTcgTDEwODksMjI4IEwxMDM2LDI0NCBMMTAxMiwyNDIgTDEwMDMsMjM1IEwxMDAzLDIyNiBMMTAxMywyMTIgTDEwNTQsMTg3IEwxMDk3LDE3NSBMMTEyMSwxNzdaTTc3NiwxNzQgTDc2NCwyMDIgTDczOSwyMjMgTDcxMCwyMzYgTDY5MiwyNDAgTDY3NiwyNDAgTDY2NSwyMzQgTDY2NSwyMjMgTDY2OSwyMTUgTDY3OSwyMDQgTDcwMCwxODkgTDcyMiwxNzkgTDc0NSwxNzNaTTQ2MSwxODkgTDQ2MywyMDIgTDQ1NiwyMTYgTDQ0OSwyMjQgTDQyOCwyMzYgTDQwOCwyNDIgTDM3NCwyNDMgTDM2MiwyNDAgTDM1MSwyMjkgTDM1MSwyMTkgTDM1NywyMDggTDM3MiwxOTMgTDM5NywxNzkgTDQyMywxNzMgTDQzOCwxNzMgTDQ1MywxNzlaTTk2NCwxNzQgTDk2MywxODAgTDk1NywxODUgTDkzMiwxOTcgTDg4MiwyMTEgTDg1MCwyMTUgTDg1MiwyMDYgTDg2MCwxOTQgTDg3MywxODMgTDg5MiwxNzMgTDkxNCwxNjcgTDk1MCwxNjdaIi8+PC9zdmc+"></div></header>
+<header><div class="brand"><img class="brand-logo" alt="MONDEO" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc5IDM2NiI+PHBhdGggZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIwLDI1MiBMMjQsMjU4IEwzMywyNjEgTDQ2LDI2MCBMNTcsMjU0IEwxMzcsMTcxIEwxNjgsMTQ3IEwxODgsMTM4IEwxOTYsMTQyIEwxOTYsMTU1IEwxNzcsMjE2IEwxODEsMjIyIEwxOTMsMjIyIEwyMDIsMjE4IEwyNjYsMTUzIEwyOTcsMTMxIEwzMDAsMTM1IEwyOTgsMTU0IEwyNjksMjQxIEwyNjksMjUwIEwyNzMsMjU0IEwyODUsMjUyIEwzMDcsMjMyIEwzMjAsMjI4IEwzMzEsMjQ2IEwzNDEsMjU0IEwzNjMsMjYyIEwzODMsMjY0IEw0MjgsMjU4IEw0NTEsMjQ4IEw0NjUsMjM4IEw0NzksMjIxIEw0ODUsMjA3IEw0ODcsMTkwIEw0ODIsMTc3IEw0OTcsMTg1IEw1MDcsMTk4IEw1MDcsMjIxIEw0OTMsMjQ0IEw0OTgsMjUyIEw1MDksMjUyIEw1MTcsMjQ4IEw1NjUsMTkzIEw1OTIsMTc1IEw2MDAsMTc0IEw2MDMsMTc2IEw2MDMsMTkzIEw1ODUsMjQyIEw1ODUsMjQ5IEw1ODksMjUyIEw2MDAsMjUyIEw2MjEsMjQwIEw2MzIsMjQwIEw2NDMsMjUyIEw2NTgsMjU5IEw2OTcsMjYxIEw3MzIsMjUyIEw3NjMsMjM0IEw3NzMsMjM0IEw3NzgsMjQyIEw3OTUsMjUyIEw4MzAsMjQ5IEw4NDIsMjU2IEw4NjAsMjYwIEw5MTUsMjYxIEw5NzQsMjUwIEw5ODUsMjU5IEwxMDA4LDI2NSBMMTAzNCwyNjUgTDEwNjQsMjYwIEwxMTA2LDI0NCBMMTEzMywyMjYgTDExNDUsMjE0IEwxMTU1LDE5OCBMMTE1OCwxODIgTDExNTMsMTY4IEwxMTM5LDE1OSBMMTEyMSwxNTUgTDEwODgsMTU2IEwxMDQ4LDE2NyBMMTAxMSwxODUgTDk3NiwyMTUgTDk2OCwyMzIgTDkxMiwyNDAgTDg2NywyMzcgTDg2NiwyMzQgTDkyMiwyMjIgTDk2MywyMDYgTDk3NywxOTcgTDk4OCwxODMgTDk5MCwxNjUgTDk4MCwxNTMgTDk0MiwxNDQgTDkxNCwxNDYgTDg2NywxNjEgTDg0MywxNzcgTDgyMywyMDMgTDgxOSwyMTQgTDgxOSwyMjcgTDgwMywyMzEgTDc5MywyMjUgTDc5MSwyMDggTDgyOSwxMTEgTDgyNywxMDYgTDgyMCwxMDIgTDgwNiwxMDIgTDc5OSwxMDcgTDc4NiwxNTAgTDc4MiwxNTQgTDc0NCwxNTIgTDcwNCwxNjMgTDY3NiwxNzkgTDYzNywyMTUgTDYyMSwyMjIgTDYyMCwyMTggTDYyNiwyMDMgTDYzMiwxNTYgTDYyMywxNDQgTDYwMSwxNDYgTDU0MCwxODUgTDUzMCwxODUgTDUwMiwxNjQgTDQ3NiwxNTMgTDQ1MywxNDkgTDQxNSwxNTIgTDM4NiwxNjEgTDM2NiwxNzEgTDMyNSwyMDcgTDMwOSwyMTIgTDMyOSwxMjkgTDMzMCwxMTMgTDMyNiwxMDEgTDMyMSw5NyBMMzE1LDk3IEwyOTMsMTA2IEwyNjEsMTMwIEwyMTksMTcxIEwyMTcsMTY5IEwyMjcsMTQxIEwyMzEsMTEzIEwyMjgsMTA2IEwyMTQsMTAxIEwxNjcsMTIzIEwxMDcsMTYzIEw0MSwyMjMgTDI1LDI0MVpNMTEzMCwxODQgTDExMzAsMTkyIEwxMTI0LDIwMyBMMTEwOCwyMTcgTDEwODksMjI4IEwxMDM2LDI0NCBMMTAxMiwyNDIgTDEwMDMsMjM1IEwxMDAzLDIyNiBMMTAxMywyMTIgTDEwNTQsMTg3IEwxMDk3LDE3NSBMMTEyMSwxNzdaTTc3NiwxNzQgTDc2NCwyMDIgTDczOSwyMjMgTDcxMCwyMzYgTDY5MiwyNDAgTDY3NiwyNDAgTDY2NSwyMzQgTDY2NSwyMjMgTDY2OSwyMTUgTDY3OSwyMDQgTDcwMCwxODkgTDcyMiwxNzkgTDc0NSwxNzNaTTQ2MSwxODkgTDQ2MywyMDIgTDQ1NiwyMTYgTDQ0OSwyMjQgTDQyOCwyMzYgTDQwOCwyNDIgTDM3NCwyNDMgTDM2MiwyNDAgTDM1MSwyMjkgTDM1MSwyMTkgTDM1NywyMDggTDM3MiwxOTMgTDM5NywxNzkgTDQyMywxNzMgTDQzOCwxNzMgTDQ1MywxNzlaTTk2NCwxNzQgTDk2MywxODAgTDk1NywxODUgTDkzMiwxOTcgTDg4MiwyMTEgTDg1MCwyMTUgTDg1MiwyMDYgTDg2MCwxOTQgTDg3MywxODMgTDg5MiwxNzMgTDkxNCwxNjcgTDk1MCwxNjdaIi8+PC9zdmc+"><nav class="tabs" aria-label="Разделы"><button class="tab active" data-key="info" aria-selected="true">INFO</button><button class="tab" data-key="expenses" aria-selected="false">EXPENSES</button><button class="tab" data-key="notes" aria-selected="false">NOTES</button></nav></div></header>
 <main id="pageContent" class="content">
+<div class="eyebrow">FORD / MONDEO I / 1997</div>
 <h1>Техническая сводка</h1>
-<p><strong>Ford Mondeo II Clipper</strong> — техническая карточка автомобиля.</p>
-<h2>Основное</h2>
+<p class="lead">Turnier <span>·</span> Clipper <span>·</span> BNP</p>
+<section class="spec-group">
+<div class="group-title">IDENTIFICATION <span>01</span></div>
 <ul class="specs">
-<li><span>Модель</span><span>Mondeo II Clipper</span></li>
-<li><span>Кузов</span><span>Универсал</span></li>
-<li><span>Двигатель</span><span>2.0 л</span></li>
-<li><span>Код двигателя</span><span>—</span></li>
-<li><span>Год выпуска</span><span>—</span></li>
-<li><span>VIN</span><span>—</span></li>
+<li><span>VIN</span><span>WFONXXGBBNVA95869</span></li>
+<li><span>Plate</span><span>0051 KE-7</span></li>
+<li><span>Model</span><span>Mondeo I Turnier</span></li>
+<li><span>Body code</span><span>BNP</span></li>
+<li><span>Year</span><span>1997</span></li>
+<li><span>Paint</span><span>Moondust Silver</span></li>
+<li><span>Paint code</span><span>2431C (61)</span></li>
 </ul>
-<p class="note">Характеристики можно будет дополнять по мере уточнения данных автомобиля.</p>
+</section>
+<section class="spec-group">
+<div class="group-title">ENGINE <span>02</span></div>
+<ul class="specs">
+<li><span>Displacement</span><span>2.0 L</span></li>
+<li><span>Family</span><span>Zetec Silvertop</span></li>
+<li><span>Engine code</span><span>NGA · hydraulic lifters</span></li>
+<li><span>Configuration</span><span>Zetec-E 16V</span></li>
+<li><span>Power</span><span>131 HP / 96 kW</span></li>
+<li><span>Torque</span><span>176 Nm @ 3,700 rpm</span></li>
+<li><span>Timing</span><span>Belt · 60,000 km</span></li>
+<li><span>Fuel</span><span>Petrol · RON 95</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">DRIVETRAIN <span>03</span></div>
+<ul class="specs">
+<li><span>Drive</span><span>FWD</span></li>
+<li><span>Gearbox</span><span>5MT · MTX75</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">CAPACITIES & SERVICE <span>04</span></div>
+<ul class="specs">
+<li><span>Engine oil</span><span>4.25 L · 5W-30</span></li>
+<li><span>Gearbox oil</span><span>2.6 L · 75W-90</span></li>
+<li><span>Coolant</span><span>6.6 L</span></li>
+<li><span>Fuel tank</span><span>61.5 L</span></li>
+<li><span>Spark plugs</span><span>Platinum · 3 mm*</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">WEIGHT & RUNNING GEAR <span>05</span></div>
+<ul class="specs">
+<li><span>Kerb / gross weight</span><span>1,320 / 1,950 kg</span></li>
+<li><span>Wheels</span><span>—</span></li>
+<li><span>Tires</span><span>—</span></li>
+</ul>
+</section>
+<p class="note">* Значение зазора свечей сохранено по исходной записи — стоит сверить по маркировке свечей или сервисной документации.</p>
 </main>
-<nav class="tabs" aria-label="Разделы"><button class="tab active" data-key="info" aria-selected="true">INFO</button><button class="tab" data-key="expenses" aria-selected="false">EXPENSES</button><button class="tab" data-key="notes" aria-selected="false">NOTES</button></nav>
 </div>
 <script>
 const pages={
-info:`<h1>Техническая сводка</h1><p><strong>Ford Mondeo II Clipper</strong> — техническая карточка автомобиля.</p><h2>Основное</h2><ul class="specs"><li><span>Модель</span><span>Mondeo II Clipper</span></li><li><span>Кузов</span><span>Универсал</span></li><li><span>Двигатель</span><span>2.0 л</span></li><li><span>Код двигателя</span><span>—</span></li><li><span>Год выпуска</span><span>—</span></li><li><span>VIN</span><span>—</span></li></ul><p class="note">Характеристики можно будет дополнять по мере уточнения данных автомобиля.</p>`,
-expenses:`<h1>Расходы</h1><p>Здесь будет журнал затрат на автомобиль: запчасти, обслуживание, ремонт и другие покупки.</p>`,
-notes:`<h1>Технические заметки</h1><p>Идеи, исследования, детали для поиска и планы по доработкам автомобиля.</p>`
+info:`
+<div class="eyebrow">FORD / MONDEO I / 1997</div>
+<h1>Техническая сводка</h1>
+<p class="lead">Turnier <span>·</span> Clipper <span>·</span> BNP</p>
+<section class="spec-group">
+<div class="group-title">IDENTIFICATION <span>01</span></div>
+<ul class="specs">
+<li><span>VIN</span><span>WFONXXGBBNVA95869</span></li>
+<li><span>Plate</span><span>0051 KE-7</span></li>
+<li><span>Model</span><span>Mondeo I Turnier</span></li>
+<li><span>Body code</span><span>BNP</span></li>
+<li><span>Year</span><span>1997</span></li>
+<li><span>Paint</span><span>Moondust Silver</span></li>
+<li><span>Paint code</span><span>2431C (61)</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">ENGINE <span>02</span></div>
+<ul class="specs">
+<li><span>Displacement</span><span>2.0 L</span></li>
+<li><span>Family</span><span>Zetec Silvertop</span></li>
+<li><span>Engine code</span><span>NGA · hydraulic lifters</span></li>
+<li><span>Configuration</span><span>Zetec-E 16V</span></li>
+<li><span>Power</span><span>131 HP / 96 kW</span></li>
+<li><span>Torque</span><span>176 Nm @ 3,700 rpm</span></li>
+<li><span>Timing</span><span>Belt · 60,000 km</span></li>
+<li><span>Fuel</span><span>Petrol · RON 95</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">DRIVETRAIN <span>03</span></div>
+<ul class="specs">
+<li><span>Drive</span><span>FWD</span></li>
+<li><span>Gearbox</span><span>5MT · MTX75</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">CAPACITIES & SERVICE <span>04</span></div>
+<ul class="specs">
+<li><span>Engine oil</span><span>4.25 L · 5W-30</span></li>
+<li><span>Gearbox oil</span><span>2.6 L · 75W-90</span></li>
+<li><span>Coolant</span><span>6.6 L</span></li>
+<li><span>Fuel tank</span><span>61.5 L</span></li>
+<li><span>Spark plugs</span><span>Platinum · 3 mm*</span></li>
+</ul>
+</section>
+<section class="spec-group">
+<div class="group-title">WEIGHT & RUNNING GEAR <span>05</span></div>
+<ul class="specs">
+<li><span>Kerb / gross weight</span><span>1,320 / 1,950 kg</span></li>
+<li><span>Wheels</span><span>—</span></li>
+<li><span>Tires</span><span>—</span></li>
+</ul>
+</section>
+<p class="note">* Значение зазора свечей сохранено по исходной записи — стоит сверить по маркировке свечей или сервисной документации.</p>
+`,
+expenses:`<h1>Расходы</h1><p>Журнал затрат: запчасти, обслуживание, ремонт и покупки.</p>`,
+notes:`<h1>Технические заметки</h1><p>Идеи, исследования, детали для поиска и планы по доработкам.</p>`
 };
 document.querySelector('.tabs').addEventListener('click',e=>{
  const b=e.target.closest('[data-key]');if(!b)return;
