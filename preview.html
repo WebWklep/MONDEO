@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080808"><title>MONDEO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MONDEO</title>
+
 <style>
 :root{color-scheme:dark;--bg:#080808;--fg:#f2f2f0;--muted:#a1a1a6;--mono:"IBM Plex Mono",monospace;--sans:Manrope,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -266,7 +265,8 @@ info:`
 expenses:`<h1>Расходы</h1><p>Журнал затрат: запчасти, обслуживание, ремонт и покупки.</p>`,
 notes:`<h1>Технические заметки</h1><p>Идеи, исследования, детали для поиска и планы по доработкам.</p>`
 };
-document.querySelector('.tabs').addEventListener('click',e=>{
+const tabs=document.querySelector('.tabs');
+if(tabs) tabs.addEventListener('click',e=>{
  const b=e.target.closest('[data-key]');if(!b)return;
  document.querySelectorAll('.tab').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});
  const content=document.querySelector('#pageContent');content.innerHTML=pages[b.dataset.key];content.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
