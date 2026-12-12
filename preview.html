@@ -133,15 +133,30 @@ p{font:10px/1.6 var(--mono);color:#aaa}
 }
 @media(max-width:350px){.brand-word{font-size:13px}.tabs{gap:7px}.tab,.tab.active{font-size:7px}}
 
+
+/* Simple receipt layout: original logo, no numbered sections or divider bars */
+header{border:0;height:calc(72px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 22px 0}
+.brand-logo{width:116px;height:36px;object-fit:contain;object-position:left center}
+.tabs{gap:15px}
+.group-title{border:0;padding:0;margin:0 0 7px;font-size:10px;color:#aaa;letter-spacing:.04em}
+.group-title span{display:none}
+.spec-group{margin:23px 0 0}
+.specs li{border:0;padding:4px 0}
+.note{border:0;padding:0}
+.shell{padding-top:calc(86px + env(safe-area-inset-top))}
+@media(max-width:600px){
+ header{height:calc(66px + env(safe-area-inset-top));padding-left:16px;padding-right:16px}
+ .brand-logo{width:98px;height:31px}
+ .tabs{gap:10px}
+ .shell{padding-top:calc(78px + env(safe-area-inset-top))}
+}
+
 </style></head><body>
 <div class="shell">
-<header><div class="brand-word">MONDEO<span>VEHICLE FILE / 1997</span></div><nav class="tabs" aria-label="Разделы"><button class="tab active" data-key="info" aria-selected="true">INFO</button><button class="tab" data-key="expenses" aria-selected="false">EXPENSES</button><button class="tab" data-key="notes" aria-selected="false">NOTES</button></nav></header>
+<header><div class="brand"><img class="brand-logo" alt="MONDEO" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTc5IDM2NiI+PHBhdGggZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIwLDI1MiBMMjQsMjU4IEwzMywyNjEgTDQ2LDI2MCBMNTcsMjU0IEwxMzcsMTcxIEwxNjgsMTQ3IEwxODgsMTM4IEwxOTYsMTQyIEwxOTYsMTU1IEwxNzcsMjE2IEwxODEsMjIyIEwxOTMsMjIyIEwyMDIsMjE4IEwyNjYsMTUzIEwyOTcsMTMxIEwzMDAsMTM1IEwyOTgsMTU0IEwyNjksMjQxIEwyNjksMjUwIEwyNzMsMjU0IEwyODUsMjUyIEwzMDcsMjMyIEwzMjAsMjI4IEwzMzEsMjQ2IEwzNDEsMjU0IEwzNjMsMjYyIEwzODMsMjY0IEw0MjgsMjU4IEw0NTEsMjQ4IEw0NjUsMjM4IEw0NzksMjIxIEw0ODUsMjA3IEw0ODcsMTkwIEw0ODIsMTc3IEw0OTcsMTg1IEw1MDcsMTk4IEw1MDcsMjIxIEw0OTMsMjQ0IEw0OTgsMjUyIEw1MDksMjUyIEw1MTcsMjQ4IEw1NjUsMTkzIEw1OTIsMTc1IEw2MDAsMTc0IEw2MDMsMTc2IEw2MDMsMTkzIEw1ODUsMjQyIEw1ODUsMjQ5IEw1ODksMjUyIEw2MDAsMjUyIEw2MjEsMjQwIEw2MzIsMjQwIEw2NDMsMjUyIEw2NTgsMjU5IEw2OTcsMjYxIEw3MzIsMjUyIEw3NjMsMjM0IEw3NzMsMjM0IEw3NzgsMjQyIEw3OTUsMjUyIEw4MzAsMjQ5IEw4NDIsMjU2IEw4NjAsMjYwIEw5MTUsMjYxIEw5NzQsMjUwIEw5ODUsMjU5IEwxMDA4LDI2NSBMMTAzNCwyNjUgTDEwNjQsMjYwIEwxMTA2LDI0NCBMMTEzMywyMjYgTDExNDUsMjE0IEwxMTU1LDE5OCBMMTE1OCwxODIgTDExNTMsMTY4IEwxMTM5LDE1OSBMMTEyMSwxNTUgTDEwODgsMTU2IEwxMDQ4LDE2NyBMMTAxMSwxODUgTDk3NiwyMTUgTDk2OCwyMzIgTDkxMiwyNDAgTDg2NywyMzcgTDg2NiwyMzQgTDkyMiwyMjIgTDk2MywyMDYgTDk3NywxOTcgTDk4OCwxODMgTDk5MCwxNjUgTDk4MCwxNTMgTDk0MiwxNDQgTDkxNCwxNDYgTDg2NywxNjEgTDg0MywxNzcgTDgyMywyMDMgTDgxOSwyMTQgTDgxOSwyMjcgTDgwMywyMzEgTDc5MywyMjUgTDc5MSwyMDggTDgyOSwxMTEgTDgyNywxMDYgTDgyMCwxMDIgTDgwNiwxMDIgTDc5OSwxMDcgTDc4NiwxNTAgTDc4MiwxNTQgTDc0NCwxNTIgTDcwNCwxNjMgTDY3NiwxNzkgTDYzNywyMTUgTDYyMSwyMjIgTDYyMCwyMTggTDYyNiwyMDMgTDYzMiwxNTYgTDYyMywxNDQgTDYwMSwxNDYgTDU0MCwxODUgTDUzMCwxODUgTDUwMiwxNjQgTDQ3NiwxNTMgTDQ1MywxNDkgTDQxNSwxNTIgTDM4NiwxNjEgTDM2NiwxNzEgTDMyNSwyMDcgTDMwOSwyMTIgTDMyOSwxMjkgTDMzMCwxMTMgTDMyNiwxMDEgTDMyMSw5NyBMMzE1LDk3IEwyOTMsMTA2IEwyNjEsMTMwIEwyMTksMTcxIEwyMTcsMTY5IEwyMjcsMTQxIEwyMzEsMTEzIEwyMjgsMTA2IEwyMTQsMTAxIEwxNjcsMTIzIEwxMDcsMTYzIEw0MSwyMjMgTDI1LDI0MVpNMTEzMCwxODQgTDExMzAsMTkyIEwxMTI0LDIwMyBMMTEwOCwyMTcgTDEwODksMjI4IEwxMDM2LDI0NCBMMTAxMiwyNDIgTDEwMDMsMjM1IEwxMDAzLDIyNiBMMTAxMywyMTIgTDEwNTQsMTg3IEwxMDk3LDE3NSBMMTEyMSwxNzdaTTc3NiwxNzQgTDc2NCwyMDIgTDczOSwyMjMgTDcxMCwyMzYgTDY5MiwyNDAgTDY3NiwyNDAgTDY2NSwyMzQgTDY2NSwyMjMgTDY2OSwyMTUgTDY3OSwyMDQgTDcwMCwxODkgTDcyMiwxNzkgTDc0NSwxNzNaTTQ2MSwxODkgTDQ2MywyMDIgTDQ1NiwyMTYgTDQ0OSwyMjQgTDQyOCwyMzYgTDQwOCwyNDIgTDM3NCwyNDMgTDM2MiwyNDAgTDM1MSwyMjkgTDM1MSwyMTkgTDM1NywyMDggTDM3MiwxOTMgTDM5NywxNzkgTDQyMywxNzMgTDQzOCwxNzMgTDQ1MywxNzlaTTk2NCwxNzQgTDk2MywxODAgTDk1NywxODUgTDkzMiwxOTcgTDg4MiwyMTEgTDg1MCwyMTUgTDg1MiwyMDYgTDg2MCwxOTQgTDg3MywxODMgTDg5MiwxNzMgTDkxNCwxNjcgTDk1MCwxNjdaIi8+PC9zdmc+"></div><nav class="tabs" aria-label="Разделы"><button class="tab active" data-key="info" aria-selected="true">INFO</button><button class="tab" data-key="expenses" aria-selected="false">EXPENSES</button><button class="tab" data-key="notes" aria-selected="false">NOTES</button></nav></header>
 <main id="pageContent" class="content">
-<div class="eyebrow">FORD / MONDEO I / 1997</div>
-<h1>Техническая сводка</h1>
-<p class="lead">Turnier <span>·</span> Clipper <span>·</span> BNP</p>
 <section class="spec-group">
-<div class="group-title">IDENTIFICATION <span>01</span></div>
+<div class="group-title">IDENTIFICATION </div>
 <ul class="specs">
 <li><span>VIN</span><span>WFONXXGBBNVA95869</span></li>
 <li><span>Plate</span><span>0051 KE-7</span></li>
@@ -153,7 +168,7 @@ p{font:10px/1.6 var(--mono);color:#aaa}
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">ENGINE <span>02</span></div>
+<div class="group-title">ENGINE </div>
 <ul class="specs">
 <li><span>Displacement</span><span>2.0 L</span></li>
 <li><span>Family</span><span>Zetec Silvertop</span></li>
@@ -166,14 +181,14 @@ p{font:10px/1.6 var(--mono);color:#aaa}
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">DRIVETRAIN <span>03</span></div>
+<div class="group-title">DRIVETRAIN </div>
 <ul class="specs">
 <li><span>Drive</span><span>FWD</span></li>
 <li><span>Gearbox</span><span>5MT · MTX75</span></li>
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">CAPACITIES & SERVICE <span>04</span></div>
+<div class="group-title">CAPACITIES & SERVICE </div>
 <ul class="specs">
 <li><span>Engine oil</span><span>4.25 L · 5W-30</span></li>
 <li><span>Gearbox oil</span><span>2.6 L · 75W-90</span></li>
@@ -183,7 +198,7 @@ p{font:10px/1.6 var(--mono);color:#aaa}
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">WEIGHT & RUNNING GEAR <span>05</span></div>
+<div class="group-title">WEIGHT & RUNNING GEAR </div>
 <ul class="specs">
 <li><span>Kerb / gross weight</span><span>1,320 / 1,950 kg</span></li>
 <li><span>Wheels</span><span>—</span></li>
@@ -196,11 +211,8 @@ p{font:10px/1.6 var(--mono);color:#aaa}
 <script>
 const pages={
 info:`
-<div class="eyebrow">FORD / MONDEO I / 1997</div>
-<h1>Техническая сводка</h1>
-<p class="lead">Turnier <span>·</span> Clipper <span>·</span> BNP</p>
 <section class="spec-group">
-<div class="group-title">IDENTIFICATION <span>01</span></div>
+<div class="group-title">IDENTIFICATION </div>
 <ul class="specs">
 <li><span>VIN</span><span>WFONXXGBBNVA95869</span></li>
 <li><span>Plate</span><span>0051 KE-7</span></li>
@@ -212,7 +224,7 @@ info:`
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">ENGINE <span>02</span></div>
+<div class="group-title">ENGINE </div>
 <ul class="specs">
 <li><span>Displacement</span><span>2.0 L</span></li>
 <li><span>Family</span><span>Zetec Silvertop</span></li>
@@ -225,14 +237,14 @@ info:`
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">DRIVETRAIN <span>03</span></div>
+<div class="group-title">DRIVETRAIN </div>
 <ul class="specs">
 <li><span>Drive</span><span>FWD</span></li>
 <li><span>Gearbox</span><span>5MT · MTX75</span></li>
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">CAPACITIES & SERVICE <span>04</span></div>
+<div class="group-title">CAPACITIES & SERVICE </div>
 <ul class="specs">
 <li><span>Engine oil</span><span>4.25 L · 5W-30</span></li>
 <li><span>Gearbox oil</span><span>2.6 L · 75W-90</span></li>
@@ -242,7 +254,7 @@ info:`
 </ul>
 </section>
 <section class="spec-group">
-<div class="group-title">WEIGHT & RUNNING GEAR <span>05</span></div>
+<div class="group-title">WEIGHT & RUNNING GEAR </div>
 <ul class="specs">
 <li><span>Kerb / gross weight</span><span>1,320 / 1,950 kg</span></li>
 <li><span>Wheels</span><span>—</span></li>
